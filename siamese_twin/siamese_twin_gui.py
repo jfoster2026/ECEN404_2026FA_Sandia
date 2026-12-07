@@ -256,8 +256,8 @@ class SiameseTwinApp:
 
     def _on_batch(self, table):
         self.batch = table
-        means = [table[f'{window}_nrmse_pct'].mean() for window in WINDOWS]
-        self.status.set('All tests complete. Mean NRMSE: ' + ' | '.join(
+        means = [np.sqrt(np.mean(table[f'{window}_nrmse_pct']**2)) for window in WINDOWS]
+        self.status.set('All tests complete. Average (RMS) NRMSE: ' + ' | '.join(
             f'{WINDOW_LABELS[w]} {m:.2f}%' for w, m in zip(WINDOWS, means)))
         self._show_batch(table)
 
@@ -353,8 +353,10 @@ class SiameseTwinApp:
         fmt = lambda key, value: (f'{value:.3f}' if isinstance(value, float) and key != 'alpha' else str(value))
         for row in table.to_dict('records'):
             tree.insert('', 'end', values=[fmt(key, row[key]) for key, *_ in columns])
-        means = {key: table[key].mean() for key, *_ in columns[1:6]}
-        tree.insert('', 'end', tags=('mean',), values=['Mean', *(f'{means[k]:.3f}' for k, *_ in columns[1:6]), '', ''])
+        # Error columns average as root-mean-square (as in the report); R² as a plain mean.
+        means = {key: (table[key].mean() if key.endswith('r2') else np.sqrt(np.mean(table[key]**2)))
+                 for key, *_ in columns[1:6]}
+        tree.insert('', 'end', tags=('mean',), values=['Average', *(f'{means[k]:.3f}' for k, *_ in columns[1:6]), '', ''])
 
     def save_batch(self, parent):
         path = filedialog.asksaveasfilename(parent=parent, defaultextension='.csv',

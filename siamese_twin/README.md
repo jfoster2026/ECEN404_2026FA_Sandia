@@ -8,13 +8,15 @@ Predicts how an SMAJ400A diode responds to a pulse of ionizing radiation: the fu
 
 ## Results (leave-one-out, 21 shots)
 
-Each shot is predicted by a model trained on the other 20. The error is RMSE normalized by the measured peak.
+Each shot is predicted by a model trained on the other 20. The error is RMSE normalized by the measured peak (NRMSE). The average is the root-mean-square of the 21 per-shot errors, so the worst shots count more than in a plain mean. It is the same "Average" the GUI shows.
 
-| Window | Mean NRMSE | Median NRMSE | Shots under 10 % |
-|---|---|---|---|
-| First 200 ns | 7.99 % | 7.43 % | 15 / 21 |
-| Prompt window (−60 to 1000 ns) | **5.96 %** | 5.57 % | 17 / 21 |
-| Full waveform (to 5 µs) | 14.33 % | 10.61 % | 9 / 21 |
+| Window | Average NRMSE | Median NRMSE | Range | Shots under 10 % |
+|---|---|---|---|---|
+| First 200 ns | 9.06 % | 7.42 % | 1.22–16.83 % | 15 / 21 |
+| Prompt window (−60 to 1000 ns) | **6.84 %** | 5.57 % | 0.92–13.58 % | 17 / 21 |
+| Full waveform (to 5 µs) | 17.52 % | 10.61 % | 2.93–38.47 % | 9 / 21 |
+
+The project goal was an average under 10 % on the prompt window, and the model meets it at 6.84 %.
 
 The full-window error is higher because the tail knots are coarse. The ringing after about 1 µs gets smoothed into its average level, as the example plot shows.
 
@@ -41,7 +43,7 @@ python siamese_twin.py --shot 27283           # one held-out shot, with a plot
 python siamese_twin.py --predict 5e10 5.25 81.3 41   # dose rate, bias V, load Ω, PCD width ns
 ```
 
-Leave-one-out over all 21 shots takes about 10 seconds.
+Leave-one-out over all 21 shots takes under 10 seconds.
 
 **GUI:**
 - **Model selected test:** hold out a shot, predict it, and compare.

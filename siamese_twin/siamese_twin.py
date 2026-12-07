@@ -306,8 +306,8 @@ def main():
         print(' '*40, end='\r')
         columns = ['shot_id', 'early_nrmse_pct', 'prompt_nrmse_pct', 'full_nrmse_pct', 'prompt_r2', 'kernel']
         print(table[columns].round(3).to_string(index=False))
-        print('\nMean NRMSE (%):  first 200 ns {:.2f} | prompt {:.2f} | full {:.2f}'.format(
-            *(table[f'{w}_nrmse_pct'].mean() for w in WINDOWS)))
+        print('\nAverage (RMS) NRMSE (%):  first 200 ns {:.2f} | prompt {:.2f} | full {:.2f}'.format(
+            *(np.sqrt(np.mean(table[f'{w}_nrmse_pct']**2)) for w in WINDOWS)))
 
 
 if __name__ == '__main__':
