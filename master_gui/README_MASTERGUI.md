@@ -9,6 +9,9 @@ compared with its measurement.
 **The master GUI runs from `smaj_gui.py`.** Start it with `python smaj_gui.py`
 (full steps below).
 
+All of its files are in this `master_gui/` folder, so run `cd master_gui` first
+and follow the steps below from inside it.
+
 ## Files
 
 | File | What it is |
