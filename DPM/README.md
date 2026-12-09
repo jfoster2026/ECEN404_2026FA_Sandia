@@ -45,6 +45,8 @@ python run.py predict --dose 5e10 --bias=-5.25 --load 81.3 --fwhm-ns 41
                                            # declared Gaussian input, not a measured PCD trace
 ```
 
+The last command generates **one new synthetic waveform** using the same Gaussian-input DPM approach as the 200 included synthetic datasets. It saves prediction arrays (`.npz`), metadata and a plot.
+
 A one-shot demonstration took about four seconds on the development machine; runtime depends on the input and computer. Each run prints its fresh output directory under `results/`, containing predicted arrays, provenance and a simple plot. Existing run directories are never overwritten. Use `--output results/my_run` to name a new output directory.
 
 **Use your own datasets:**
