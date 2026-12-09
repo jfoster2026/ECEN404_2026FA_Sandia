@@ -153,8 +153,8 @@
   },
   "files": {
     ".gitattributes": {
-      "bytes": 156,
-      "sha256": "f172b952912105191ff5260aadfbdbd9cb9b4475b306c2d0aca1a563c384a2d9"
+      "bytes": 129,
+      "sha256": "41a0f7a3307a6b737231fb3f3eee63832794a1d1131822850a29daf62cb0d994"
     },
     ".gitignore": {
       "bytes": 99,
