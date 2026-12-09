@@ -115,7 +115,7 @@ You can save different settings for future standalone training:
 ```powershell
 .\.venv\Scripts\python.exe PINN/run.py configure --neurons 16 --layers 3 --updates 500
 ```
-This example would create a PINN for the train-all command with 16 neurons, 3 layers, and 500 updates.
+This example would default the settings for the PINN to have 16 neurons, 3 layers, and 500 updates, unless you override it with other values.
 
 To add **new datasets to the model**, do the following:
 1. Add the new data csv file to `PINN/data/` or `DPM/data/`.
