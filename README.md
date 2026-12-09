@@ -213,6 +213,6 @@ For new GUI datasets:
 2. Add an enabled matching row to `pinn_dpm/experimental_setup/experiments.csv`, using a numeric shot ID such as `shot90001` and the corresponding physical conditions.
 3. Close and reopen the GUI, then select the updated cohort.
 
-Editing `PINN/conditions.csv` or `DPM/conditions.csv` alone does not register a new GUI shot.
+Editing `PINN/conditions.csv` or `DPM/conditions.csv` alone does not register a new GUI shot, it must also be added to the `experiments.csv` file. In addition, `90001` is an example ID for your own dataset when you add it to the CSV files. For example, `--shot 90001` selects the row whose `shot_id` is `shot90001` in your conditions CSV.
 
 The GUI computes its displayed errors using its own evaluation windows and normalization. Those values should not be treated as interchangeable with differently defined standalone or historical metrics.
