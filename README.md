@@ -7,7 +7,7 @@ Two independent SMAJ400A radiation-response models. The PINN (Physics Informed N
 
 ## Download and run
 
-Install Git and [Git LFS](https://git-lfs.com/) first. One original CSV is 160 MB, so Git LFS is needed to fetch its contents intact. Do not rely on GitHub's Download ZIP to include LFS data; the default archive can contain only pointers.
+Install Git and [Git LFS](https://git-lfs.com/) first. One original CSV is 160 MB, so Git LFS is needed to fetch its contents intact. Do not rely on GitHub's Download ZIP to include LFS data; the default archive can contain only pointers. 
 
 ```bash
 git lfs install
@@ -15,8 +15,9 @@ git clone --single-branch --branch PINN/DPM https://github.com/jfoster2026/ECEN4
 cd pinn_dpm
 git lfs pull
 ```
+**To run the models independently**, open PowerShell or VSCode inside the downloaded `pinn_dpm` folder. Set up its Python environment once. Use Python 3.12. 
 
-Use Python 3.12. On Windows:
+On Windows:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -34,36 +35,28 @@ python3.12 -m venv .venv
 .venv/bin/python DPM/run.py demo
 ```
 
-When running the command above, it will run a pre-trained model of the PINN to verify that it works. To re-run the PINN, look at the README.md within the PINN folder. For the DPM, it will run the model as usual
+When running the command above, it will run a pre-trained model of the PINN to verify that it works. To re-run the PINN, look at the README.md within the PINN folder. For the DPM, it will run the model as usual.
 
-## Master GUI
-
-Place this complete folder, named `pinn_dpm`, beside the separately supplied `smaj_gui.py` and `smaj_models.py`. The Windows environment path above matches that GUI's discovery rule. `handoff/integration.py` implements its existing subprocess contract; `experimental_setup/experiments.csv` supplies its metadata lookup. The GUI's own original-data folder and dependencies remain managed by its README. Both models also run independently, as shown above.
-
-`PACKAGE_MANIFEST.json` binds the shipped files and data hashes. Original measured and synthetic CSV bytes are preserved. Demonstrations are saved scientific evidence, not a guarantee of predictive accuracy on new data. New outputs are stored under `results/` and are ignored by Git.
-
-**To run the models independently**, open PowerShell inside the downloaded `pinn_dpm` folder. Set up its Python environment once:
-
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-```
-
-You can then run either demonstration:
-
-```powershell
-.\.venv\Scripts\python.exe PINN/run.py demo
-.\.venv\Scripts\python.exe DPM/run.py demo
-```
-
-What happens differs between the models:
+When running the above commands:
 
 | Command | What happens |
 |---|---|
 | PINN demo | Loads the already-trained example checkpoint, predicts shot 27271, and plots it against the measurement. No retraining. |
 | DPM demo | Calculates shot 27271 directly from the physics equations, then plots it against the measurement. The DPM has no training step. |
 
-The command prints where it saved the prediction and plot. Outputs go into the model’s `results/` folder.
+This is to get a quick demo of the pre-trained model, which will plot shot27271 by default. 
+
+For any other shot's display, use the command:
+
+```bash
+.venv/bin/python PINN/run.py demo --shot <number>
+```
+For example, for shot 27283, use:
+```bash
+.venv/bin/python PINN/run.py demo --shot 27283
+```
+
+The command prints where it saved the prediction and plot. Outputs go into the model’s `results/` folder. Under the demo command, no training occurs and saves a comparison plot using the selected checkpoint. 
 
 For **new PINN training and evaluation**, run:
 
@@ -73,10 +66,41 @@ For **new PINN training and evaluation**, run:
 
 This performs the following process 21 times:
 
-1. Set aside one complete shot.
+1. Sets aside one complete shot.
 2. Train a fresh PINN using the other 20 shots.
-3. Save its prediction before reading the excluded shot’s measured voltage.
+3. Saves its prediction before reading the excluded shot’s measured voltage.
 4. Compare the prediction with that measurement and save a plot.
+
+For just training and evaluating one model, use:
+```bash
+.venv/bin/python PINN/run.py loocv --shot <number>
+```
+
+This trains a fresh model on the other 20 shots, then predicts shot <number> and saves its held-out comparison plot, and only on shot <number>.
+
+For **running and evaluating the DPM**:
+
+To calculate the shot <number>, compare the results to measurements, and save a comparison plot:
+
+```bash
+.venv/bin/python DPM/run.py demo --shot 27283
+```
+
+To calculate all shots and save the same results and comparison plots:
+
+```bash
+.venv/bin/python DPM/run.py evaluate
+```
+
+To calculate shot <number> without the comparison plot:
+
+```bash
+.venv/bin/python DPM/run.py predict --shot 27283
+```
+
+All DPM commands run without training and save their plots under the run’s `images/` folder in `DPM/results/`.
+
+Comparison plots are saved in `PINN/results/<run_name>/images/` or `DPM/results/<run_name>/images/`. They do not open automatically; open the PNG files manually
 
 To train **one model using all 21 shots for future predictions**, use:
 
@@ -84,24 +108,36 @@ To train **one model using all 21 shots for future predictions**, use:
 .\.venv\Scripts\python.exe PINN/run.py train-all --output my_model
 ```
 
-That creates `PINN/results/my_model/checkpoint.pt`. This is an inference model, rather than a held-out evaluation.
+That creates `PINN/results/my_model/checkpoint.pt`. This file is a singular trained model on the data, without any loocv validation. 
 
 You can save different settings for future standalone training:
 
 ```powershell
 .\.venv\Scripts\python.exe PINN/run.py configure --neurons 16 --layers 3 --updates 500
 ```
+This example would create a PINN
 
-**To run through the master GUI**, place the complete package beside the supplied GUI files:
+To add **new datasets to the model**, do the following:
+1. Add the new data csv file to `PINN/data/` or `DPM/data/`.
+2. Add an enabled row to `PINN/conditions.csv` or `DPM/conditions.csv`, including its filename, shot ID, dose rate, pulse duration, bias, load, independent trigger time and polarity. 
+3. Rerun the training algorithm, either the loocv command for training and validation, or the train-all command for just a trained model.
+
+The assumption for the PINN/DPM is that the CSV must contain the expected time, diode-voltage and independent PCD channels. Keep the datasets within the same SMAJ400A diode type. For the integration with the master GUI, instructions are further down below.
+
+
+## Run through the master GUI
+
+Place the complete package beside the supplied GUI files:
 
 ```text
 master_gui/
+    .venv/                      # GUI's Python environment
     smaj_gui.py
     smaj_models.py
+    README_MASTERGUI.md
     siamese_ridge_metadata.csv
-    data/
     pinn_dpm/
-        .venv/
+        .venv/                  # PINN/DPM Python environment
         PINN/
         DPM/
         handoff/
@@ -109,7 +145,37 @@ master_gui/
         PACKAGE_MANIFEST.json
 ```
 
-Install the GUI’s dependencies using `README_MASTERGUI.md`, then launch `smaj_gui.py` with its environment’s Python.
+The supplied GUI's automatic PINN/DPM interpreter discovery expects the Windows path:
+
+```text
+pinn_dpm/.venv/Scripts/python.exe
+```
+
+Create that environment using the Windows setup commands above from inside `pinn_dpm/`.
+
+The standalone models also run on Linux/WSL/macOS, but the supplied GUI's interpreter-discovery path would need adjustment for a non-Windows GUI installation.
+
+### Configure the GUI's data paths
+
+Placing `pinn_dpm` beside the GUI does not automatically configure its waveform paths.
+
+In `siamese_ridge_metadata.csv`, point each `waveform_csv` entry to the actual original CSV. For example, from the `master_gui` folder:
+
+```text
+pinn_dpm/PINN/data/data_27271.csv
+```
+
+You can use the originals already included in the package rather than maintaining another manual copy. The supplied GUI's example filenames may differ from the filenames in this package.
+
+### Start the GUI
+
+Install the GUI's own dependencies using `README_MASTERGUI.md`, then launch `smaj_gui.py` with its environment's Python.
+
+For a Windows GUI environment named `.venv`, run this from `master_gui/`:
+
+```powershell
+.\.venv\Scripts\python.exe smaj_gui.py
+```
 
 The execution path is:
 
@@ -123,13 +189,24 @@ Click a GUI button
 
 Choose **PINN** or **DPM**, then:
 
-- **Model selected test:** PINN trains on the other selected shots; DPM calculates directly from the selected shot’s conditions and PCD.
-- **Run all tests:** repeats that process across the selected cohort.
-- Completed results can be reused from the GUI’s cache.
+- **Model selected test:** displays the chosen test's result; when results are uncached, the GUI may first calculate the entire selected cohort, including all selected PINN LOOCV folds.
+- **Run all tests:** displays results across the selected cohort.
+- Completed results can be reused from the GUI's cache.
 
-The GUI calls the adapter directly; it does **not** run `run.py`. That is why the adapter and `PACKAGE_MANIFEST.json` remain in the package.
+Selecting one test for display does not necessarily limit the first calculation to one test, so the first PINN request can require a full training run.
 
-Two details matter:
+The GUI calls the adapter directly; it does **not** run `run.py`. Keep `handoff/`, `experimental_setup/experiments.csv` and `PACKAGE_MANIFEST.json` for compatibility.
 
-- The supplied GUI explicitly requests **8 neurons, 8 layers and 1,000 updates**. The standalone `configure` command does not override those GUI settings.
-- For new GUI datasets, add the test to the GUI’s library **and** add its matching conditions to `pinn_dpm/experimental_setup/experiments.csv`. Close and reopen the GUI afterward.
+### GUI settings and new datasets
+
+The supplied GUI explicitly requests **8 neurons, 8 layers and 1,000 updates** for the PINN. The standalone `configure` command does not override those explicit GUI settings.
+
+For new GUI datasets:
+
+1. Add the test to the GUI's test library and provide its original CSV path.
+2. Add an enabled matching row to `pinn_dpm/experimental_setup/experiments.csv`, using a numeric shot ID such as `shot90001` and the corresponding physical conditions.
+3. Close and reopen the GUI, then select the updated cohort.
+
+Editing `PINN/conditions.csv` or `DPM/conditions.csv` alone does not register a new GUI shot.
+
+The GUI computes its displayed errors using its own evaluation windows and normalization. Those values should not be treated as interchangeable with differently defined standalone or historical metrics.
