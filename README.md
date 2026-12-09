@@ -64,7 +64,7 @@ For **new PINN training and evaluation**, run:
 .\.venv\Scripts\python.exe PINN/run.py loocv --neurons 8 --layers 8 --updates 1000
 ```
 
-This performs the following process 21 times:
+This sets up a PINN with 8 neurons, 8 layers, and 1000 updates, before performing the following process 21 times:
 
 1. Sets aside one complete shot.
 2. Train a fresh PINN using the other 20 shots.
@@ -115,7 +115,7 @@ You can save different settings for future standalone training:
 ```powershell
 .\.venv\Scripts\python.exe PINN/run.py configure --neurons 16 --layers 3 --updates 500
 ```
-This example would create a PINN
+This example would create a PINN for the train-all command with 16 neurons, 3 layers, and 500 updates.
 
 To add **new datasets to the model**, do the following:
 1. Add the new data csv file to `PINN/data/` or `DPM/data/`.
