@@ -58,6 +58,8 @@ For example, for shot 27283, use:
 
 The command prints where it saved the prediction and plot. Outputs go into the model’s `results/` folder. Under the demo command, no training occurs and saves a comparison plot using the selected checkpoint. 
 
+When you first download this project: The current `model.pt` file is the result of the loocv of just shot27271. This means the results you see if you run the `demo --shot 27283` command here may not be accurate to an actual loocv result of shot27283. For a fresh held-out prediction of shot 27283, the command to retrain is mentioned below.
+
 For **new PINN training and evaluation**, run:
 
 ```powershell
@@ -76,11 +78,11 @@ For just training and evaluating one model, use:
 .venv/bin/python PINN/run.py loocv --shot <number>
 ```
 
-This trains a fresh model on the other 20 shots, then predicts shot <number> and saves its held-out comparison plot, and only on shot <number>.
+This trains a fresh model on the other 20 shots, then predicts shot `<number>` and saves its held-out comparison plot, and only on shot `<number>`.
 
 For **running and evaluating the DPM**:
 
-To calculate the shot <number>, compare the results to measurements, and save a comparison plot:
+To calculate the shot `<number>`, compare the results to measurements, and save a comparison plot:
 
 ```bash
 .venv/bin/python DPM/run.py demo --shot 27283
@@ -92,7 +94,7 @@ To calculate all shots and save the same results and comparison plots:
 .venv/bin/python DPM/run.py evaluate
 ```
 
-To calculate shot <number> without the comparison plot:
+To calculate shot `<number>` without the comparison plot:
 
 ```bash
 .venv/bin/python DPM/run.py predict --shot 27283
@@ -120,7 +122,7 @@ This example would default the settings for the PINN to have 16 neurons, 3 layer
 To add **new datasets to the model**, do the following:
 1. Add the new data csv file to `PINN/data/` or `DPM/data/`.
 2. Add an enabled row to `PINN/conditions.csv` or `DPM/conditions.csv`, including its filename, shot ID, dose rate, pulse duration, bias, load, independent trigger time and polarity. 
-3. Rerun the training algorithm, either the loocv command for training and validation, or the train-all command for just a trained model.
+3. For the PINN, run `loocv` or `train-all`. For the DPM, run `demo --shot <number>` or `evaluate`.
 
 The assumption for the PINN/DPM is that the CSV must contain the expected time, diode-voltage and independent PCD channels. Keep the datasets within the same SMAJ400A diode type. For the integration with the master GUI, instructions are further down below.
 
