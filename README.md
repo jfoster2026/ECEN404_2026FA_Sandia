@@ -34,10 +34,102 @@ python3.12 -m venv .venv
 .venv/bin/python DPM/run.py demo
 ```
 
-When running the command above, it will run a pre-trained model of the PINN to verify that it works. To re-run the PINN, look at the README.md within the PINN folder.
+When running the command above, it will run a pre-trained model of the PINN to verify that it works. To re-run the PINN, look at the README.md within the PINN folder. For the DPM, it will run the model as usual
 
 ## Master GUI
 
 Place this complete folder, named `pinn_dpm`, beside the separately supplied `smaj_gui.py` and `smaj_models.py`. The Windows environment path above matches that GUI's discovery rule. `handoff/integration.py` implements its existing subprocess contract; `experimental_setup/experiments.csv` supplies its metadata lookup. The GUI's own original-data folder and dependencies remain managed by its README. Both models also run independently, as shown above.
 
 `PACKAGE_MANIFEST.json` binds the shipped files and data hashes. Original measured and synthetic CSV bytes are preserved. Demonstrations are saved scientific evidence, not a guarantee of predictive accuracy on new data. New outputs are stored under `results/` and are ignored by Git.
+
+**To run the models independently**, open PowerShell inside the downloaded `pinn_dpm` folder. Set up its Python environment once:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+You can then run either demonstration:
+
+```powershell
+.\.venv\Scripts\python.exe PINN/run.py demo
+.\.venv\Scripts\python.exe DPM/run.py demo
+```
+
+What happens differs between the models:
+
+| Command | What happens |
+|---|---|
+| PINN demo | Loads the already-trained example checkpoint, predicts shot 27271, and plots it against the measurement. No retraining. |
+| DPM demo | Calculates shot 27271 directly from the physics equations, then plots it against the measurement. The DPM has no training step. |
+
+The command prints where it saved the prediction and plot. Outputs go into the model’s `results/` folder.
+
+For **new PINN training and evaluation**, run:
+
+```powershell
+.\.venv\Scripts\python.exe PINN/run.py loocv --neurons 8 --layers 8 --updates 1000
+```
+
+This performs the following process 21 times:
+
+1. Set aside one complete shot.
+2. Train a fresh PINN using the other 20 shots.
+3. Save its prediction before reading the excluded shot’s measured voltage.
+4. Compare the prediction with that measurement and save a plot.
+
+To train **one model using all 21 shots for future predictions**, use:
+
+```powershell
+.\.venv\Scripts\python.exe PINN/run.py train-all --output my_model
+```
+
+That creates `PINN/results/my_model/checkpoint.pt`. This is an inference model, rather than a held-out evaluation.
+
+You can save different settings for future standalone training:
+
+```powershell
+.\.venv\Scripts\python.exe PINN/run.py configure --neurons 16 --layers 3 --updates 500
+```
+
+**To run through the master GUI**, place the complete package beside the supplied GUI files:
+
+```text
+master_gui/
+    smaj_gui.py
+    smaj_models.py
+    siamese_ridge_metadata.csv
+    data/
+    pinn_dpm/
+        .venv/
+        PINN/
+        DPM/
+        handoff/
+        experimental_setup/
+        PACKAGE_MANIFEST.json
+```
+
+Install the GUI’s dependencies using `README_MASTERGUI.md`, then launch `smaj_gui.py` with its environment’s Python.
+
+The execution path is:
+
+```text
+Click a GUI button
+    → smaj_models.py prepares the request
+    → handoff/integration.py launches the appropriate model
+    → the model saves its predictions
+    → the GUI reads them and displays comparisons
+```
+
+Choose **PINN** or **DPM**, then:
+
+- **Model selected test:** PINN trains on the other selected shots; DPM calculates directly from the selected shot’s conditions and PCD.
+- **Run all tests:** repeats that process across the selected cohort.
+- Completed results can be reused from the GUI’s cache.
+
+The GUI calls the adapter directly; it does **not** run `run.py`. That is why the adapter and `PACKAGE_MANIFEST.json` remain in the package.
+
+Two details matter:
+
+- The supplied GUI explicitly requests **8 neurons, 8 layers and 1,000 updates**. The standalone `configure` command does not override those GUI settings.
+- For new GUI datasets, add the test to the GUI’s library **and** add its matching conditions to `pinn_dpm/experimental_setup/experiments.csv`. Close and reopen the GUI afterward.
