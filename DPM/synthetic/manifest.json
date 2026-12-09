@@ -1,0 +1,812 @@
+{
+  "kind": "synthetic_deterministic_dataset",
+  "status": "completed",
+  "created_at_utc": "2026-11-01T05:52:52.650013+00:00",
+  "config": {
+    "count": 200,
+    "seed": 1729,
+    "points": 6001,
+    "area_cm2": 0.00031622776601683794,
+    "end_us": 12.0,
+    "step_ns": 0.5,
+    "cells": 80
+  },
+  "model_config": {
+    "hidden": 24,
+    "depth": 2,
+    "radiation_input": "rounded",
+    "time_scale_s": 1e-07,
+    "dose_reference_rad_s": 1000000000.0,
+    "length_cm": 0.001,
+    "depletion_width_cm": 0.0001,
+    "area_initial_cm2": 0.01,
+    "area_min_cm2": 1e-06,
+    "area_max_cm2": 1.0,
+    "diffusion_n_cm2_s": 35.0,
+    "diffusion_p_cm2_s": 12.0,
+    "thermal_voltage_V": 0.02585,
+    "majority_n_cm3": 1000000000000000.0,
+    "intrinsic_cm3": 10000000000.0,
+    "srh_tau_n_s": 2e-07,
+    "srh_tau_p_s": 2e-07,
+    "auger_n_cm6_s": 2.8e-31,
+    "auger_p_cm6_s": 9.9e-32,
+    "electric_field_V_cm": 0.0,
+    "pulse_edge_s": 2e-09,
+    "tail_time_s": 2e-07,
+    "silicon_density_kg_cm3": 0.00233,
+    "pair_creation_eV": 3.6
+  },
+  "solver_config": {
+    "cells": 80,
+    "rtol": 1e-07,
+    "atol": 1e-10,
+    "pulse": "rectangular"
+  },
+  "model_config_note": "Shared dataclass neural dimensions, neural decay envelope and area initialization are inactive here; actual fixed area is config.area_cm2",
+  "condition_bounds": {
+    "0.0": {
+      "dose_rate_rad_s": [
+        12800000000.0,
+        509000000000.0
+      ],
+      "exposure_s": [
+        3.85e-08,
+        4.45e-08
+      ]
+    },
+    "-5.25": {
+      "dose_rate_rad_s": [
+        11900000000.0,
+        559000000000.0
+      ],
+      "exposure_s": [
+        4.1200000000000005e-08,
+        4.19e-08
+      ]
+    }
+  },
+  "source_sha256": {
+    "validation/physics/synthetic_data.py": "8bb7374dbcab0c4dd98b71a9c839c93a0a1853e985ffd71354a148b825d6d192",
+    "validation/physics/deterministic_physics.py": "2c661923ed1f9a1099cc4e61f7de1416ad94ec1dc2500e16a31fad28e1ff834b",
+    "validation/physics/barephysics/setup_model.py": "04d7b04eddb53bac3a2a3f0a1a76ef33bdf65b423c48cf059675e4e9b1a7de83",
+    "PINN/physics.py": "acb439de0a5f1f5b60fa1e19ad14669de64f8075d05e675224f4ec0538e3f709",
+    "radiation_pinn/voltage_circuit.py": "b640ac465b22fd3f68813520d81aa82331eafab0552df1be002e84acad89ffb5",
+    "radiation_pinn/radiation_input.py": "710d38aed63fba999dbb65dcd74699636a570f0aedf25abb23876ef97aa9ea7f",
+    "PINN/radiation_input.py": "5e454e7e9957d0336e77def1cb3cca790928236967f7a0371d523f1bdf69560a",
+    "experimental_setup/netlists/3Diodes.lib": "ff65c8f41a55cf91d96b9cd9db6643f0c0b05ff2321d2679d0cb5cf232aa7a69",
+    "experimental_setup/experiments.py": "d8275dfd36096c8c5cfecc15d718215efe37b4f4b73474f39ec122410517f080",
+    "experimental_setup/experiments.csv": "9bcce6a2e057a31930dacd2adfac81daaf8cd92537f48f5adf48d6e3e712a78f",
+    "experimental_setup/provenance.json": "20cfb432ac3c64ae04491b63b01b2b3a09c13978ed7a5a12c853c56a49beaf08"
+  },
+  "families": [
+    {
+      "family_id": "family0001",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 12829017926.085737,
+      "exposure_s": 4.09092665455781e-08
+    },
+    {
+      "family_id": "family0002",
+      "split": "validation",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 13950478592.498894,
+      "exposure_s": 4.3716111596241584e-08
+    },
+    {
+      "family_id": "family0003",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 15156321284.12814,
+      "exposure_s": 4.157429030785107e-08
+    },
+    {
+      "family_id": "family0004",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 16657691973.532177,
+      "exposure_s": 4.4101487720502714e-08
+    },
+    {
+      "family_id": "family0005",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 18245614635.874367,
+      "exposure_s": 4.136434800646174e-08
+    },
+    {
+      "family_id": "family0006",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 19879000378.426376,
+      "exposure_s": 4.353350719372773e-08
+    },
+    {
+      "family_id": "family0007",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 20607550700.269787,
+      "exposure_s": 3.925697557918796e-08
+    },
+    {
+      "family_id": "family0008",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 21664559347.09661,
+      "exposure_s": 4.249604757275008e-08
+    },
+    {
+      "family_id": "family0009",
+      "split": "test",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 24684863995.324234,
+      "exposure_s": 4.428651181107138e-08
+    },
+    {
+      "family_id": "family0010",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 25505815578.871376,
+      "exposure_s": 4.2612140144239463e-08
+    },
+    {
+      "family_id": "family0011",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 26841971380.65473,
+      "exposure_s": 4.027367197374473e-08
+    },
+    {
+      "family_id": "family0012",
+      "split": "test",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 29125147925.100414,
+      "exposure_s": 4.444803216744302e-08
+    },
+    {
+      "family_id": "family0013",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 31588031751.471024,
+      "exposure_s": 3.9162197242534646e-08
+    },
+    {
+      "family_id": "family0014",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 35078057622.982056,
+      "exposure_s": 4.0377536711044134e-08
+    },
+    {
+      "family_id": "family0015",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 37272403866.01882,
+      "exposure_s": 3.987436358089511e-08
+    },
+    {
+      "family_id": "family0016",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 41433901929.86575,
+      "exposure_s": 3.850405646981805e-08
+    },
+    {
+      "family_id": "family0017",
+      "split": "test",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 42014231034.531746,
+      "exposure_s": 4.417350206587959e-08
+    },
+    {
+      "family_id": "family0018",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 46000093855.64772,
+      "exposure_s": 3.9048982608908946e-08
+    },
+    {
+      "family_id": "family0019",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 49364113904.18207,
+      "exposure_s": 4.281196970409674e-08
+    },
+    {
+      "family_id": "family0020",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 52749773463.39452,
+      "exposure_s": 3.964847303666116e-08
+    },
+    {
+      "family_id": "family0021",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 58785437908.079994,
+      "exposure_s": 4.307383772888765e-08
+    },
+    {
+      "family_id": "family0022",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 63077840335.14074,
+      "exposure_s": 4.220987142467572e-08
+    },
+    {
+      "family_id": "family0023",
+      "split": "validation",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 69372978610.30232,
+      "exposure_s": 4.05452066026441e-08
+    },
+    {
+      "family_id": "family0024",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 70811739476.51706,
+      "exposure_s": 4.042126445949647e-08
+    },
+    {
+      "family_id": "family0025",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 80203020598.39078,
+      "exposure_s": 4.1895113478399284e-08
+    },
+    {
+      "family_id": "family0026",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 81078039774.67566,
+      "exposure_s": 4.222766451382155e-08
+    },
+    {
+      "family_id": "family0027",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 90346855510.35765,
+      "exposure_s": 3.896884077589454e-08
+    },
+    {
+      "family_id": "family0028",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 96061918583.82912,
+      "exposure_s": 4.391789528869495e-08
+    },
+    {
+      "family_id": "family0029",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 103570278197.67847,
+      "exposure_s": 4.0899686769292516e-08
+    },
+    {
+      "family_id": "family0030",
+      "split": "test",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 113743653780.74754,
+      "exposure_s": 3.950827105828101e-08
+    },
+    {
+      "family_id": "family0031",
+      "split": "validation",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 119565726905.64507,
+      "exposure_s": 4.120801915390185e-08
+    },
+    {
+      "family_id": "family0032",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 127438652794.25772,
+      "exposure_s": 4.109027409231226e-08
+    },
+    {
+      "family_id": "family0033",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 140073343254.44174,
+      "exposure_s": 4.067766234576119e-08
+    },
+    {
+      "family_id": "family0034",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 152104163552.60858,
+      "exposure_s": 4.208691095373103e-08
+    },
+    {
+      "family_id": "family0035",
+      "split": "test",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 158238526805.98505,
+      "exposure_s": 4.3586285788328395e-08
+    },
+    {
+      "family_id": "family0036",
+      "split": "validation",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 174900594556.89835,
+      "exposure_s": 3.883438616409922e-08
+    },
+    {
+      "family_id": "family0037",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 186817123358.09595,
+      "exposure_s": 4.017027606245774e-08
+    },
+    {
+      "family_id": "family0038",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 210205040434.67047,
+      "exposure_s": 3.9445724978691466e-08
+    },
+    {
+      "family_id": "family0039",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 221213031500.18152,
+      "exposure_s": 4.33322106992051e-08
+    },
+    {
+      "family_id": "family0040",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 233285038063.8675,
+      "exposure_s": 4.179676759100219e-08
+    },
+    {
+      "family_id": "family0041",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 245293857093.01712,
+      "exposure_s": 4.386128422974562e-08
+    },
+    {
+      "family_id": "family0042",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 275519677561.50854,
+      "exposure_s": 4.3218214627848805e-08
+    },
+    {
+      "family_id": "family0043",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 299419297694.8955,
+      "exposure_s": 4.239215790237663e-08
+    },
+    {
+      "family_id": "family0044",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 318079829855.5161,
+      "exposure_s": 3.8630266043606104e-08
+    },
+    {
+      "family_id": "family0045",
+      "split": "validation",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 341389552093.9089,
+      "exposure_s": 4.1476998581853223e-08
+    },
+    {
+      "family_id": "family0046",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 358951417890.2115,
+      "exposure_s": 4.303356034233405e-08
+    },
+    {
+      "family_id": "family0047",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 399485379053.8651,
+      "exposure_s": 4.166480473524914e-08
+    },
+    {
+      "family_id": "family0048",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 425831821277.30835,
+      "exposure_s": 3.972329004524305e-08
+    },
+    {
+      "family_id": "family0049",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 441820020018.29565,
+      "exposure_s": 3.996363948464215e-08
+    },
+    {
+      "family_id": "family0050",
+      "split": "train",
+      "bias_v": 0.0,
+      "dose_rate_rad_s": 474970987508.7491,
+      "exposure_s": 4.289620099402759e-08
+    },
+    {
+      "family_id": "family0051",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 12547075990.74254,
+      "exposure_s": 4.162328186525788e-08
+    },
+    {
+      "family_id": "family0052",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 13771135641.581778,
+      "exposure_s": 4.127927072992161e-08
+    },
+    {
+      "family_id": "family0053",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 14915138695.897026,
+      "exposure_s": 4.160816118060178e-08
+    },
+    {
+      "family_id": "family0054",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 15564701691.9465,
+      "exposure_s": 4.125119195726067e-08
+    },
+    {
+      "family_id": "family0055",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 17038785960.006197,
+      "exposure_s": 4.153651625191164e-08
+    },
+    {
+      "family_id": "family0056",
+      "split": "validation",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 17866267405.782387,
+      "exposure_s": 4.123883891624555e-08
+    },
+    {
+      "family_id": "family0057",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 20097716317.533497,
+      "exposure_s": 4.14864380266201e-08
+    },
+    {
+      "family_id": "family0058",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 20897808538.320927,
+      "exposure_s": 4.139775447935208e-08
+    },
+    {
+      "family_id": "family0059",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 23488665788.301517,
+      "exposure_s": 4.187014796500515e-08
+    },
+    {
+      "family_id": "family0060",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 25525595117.13602,
+      "exposure_s": 4.18407035100576e-08
+    },
+    {
+      "family_id": "family0061",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 25840702517.34793,
+      "exposure_s": 4.188606081113479e-08
+    },
+    {
+      "family_id": "family0062",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 28723441651.78168,
+      "exposure_s": 4.146465746169208e-08
+    },
+    {
+      "family_id": "family0063",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 31999030563.244244,
+      "exposure_s": 4.130821526194274e-08
+    },
+    {
+      "family_id": "family0064",
+      "split": "validation",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 33464120124.246433,
+      "exposure_s": 4.1507819162050765e-08
+    },
+    {
+      "family_id": "family0065",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 36557134185.35335,
+      "exposure_s": 4.180126898917875e-08
+    },
+    {
+      "family_id": "family0066",
+      "split": "test",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 40352659860.6379,
+      "exposure_s": 4.159478298627016e-08
+    },
+    {
+      "family_id": "family0067",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 43998805178.004456,
+      "exposure_s": 4.163868455287614e-08
+    },
+    {
+      "family_id": "family0068",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 46404081764.7002,
+      "exposure_s": 4.152191568200945e-08
+    },
+    {
+      "family_id": "family0069",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 50367144255.83377,
+      "exposure_s": 4.1653220248022245e-08
+    },
+    {
+      "family_id": "family0070",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 52505282677.07579,
+      "exposure_s": 4.141196212994285e-08
+    },
+    {
+      "family_id": "family0071",
+      "split": "test",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 56945450237.425606,
+      "exposure_s": 4.122024272066986e-08
+    },
+    {
+      "family_id": "family0072",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 60106016253.11761,
+      "exposure_s": 4.136441250076457e-08
+    },
+    {
+      "family_id": "family0073",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 64831808692.83265,
+      "exposure_s": 4.1804336381174054e-08
+    },
+    {
+      "family_id": "family0074",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 73856400767.63237,
+      "exposure_s": 4.1856528923509524e-08
+    },
+    {
+      "family_id": "family0075",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 76551477024.0175,
+      "exposure_s": 4.1758444435920025e-08
+    },
+    {
+      "family_id": "family0076",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 82301713704.36726,
+      "exposure_s": 4.171079803213313e-08
+    },
+    {
+      "family_id": "family0077",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 91035964629.90091,
+      "exposure_s": 4.1341721689650574e-08
+    },
+    {
+      "family_id": "family0078",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 102404392387.14624,
+      "exposure_s": 4.1386869702211224e-08
+    },
+    {
+      "family_id": "family0079",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 104204245622.80952,
+      "exposure_s": 4.1445206046799203e-08
+    },
+    {
+      "family_id": "family0080",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 117553182732.2271,
+      "exposure_s": 4.1879800437873925e-08
+    },
+    {
+      "family_id": "family0081",
+      "split": "validation",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 129325870827.21996,
+      "exposure_s": 4.169739816209006e-08
+    },
+    {
+      "family_id": "family0082",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 133975110604.9311,
+      "exposure_s": 4.1212008424329177e-08
+    },
+    {
+      "family_id": "family0083",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 149934140881.42685,
+      "exposure_s": 4.156380836155816e-08
+    },
+    {
+      "family_id": "family0084",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 156166864520.89432,
+      "exposure_s": 4.176907641024807e-08
+    },
+    {
+      "family_id": "family0085",
+      "split": "test",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 165644058252.01138,
+      "exposure_s": 4.1728868555869945e-08
+    },
+    {
+      "family_id": "family0086",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 186503569105.14923,
+      "exposure_s": 4.129014204994554e-08
+    },
+    {
+      "family_id": "family0087",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 198373829888.68802,
+      "exposure_s": 4.168518171663509e-08
+    },
+    {
+      "family_id": "family0088",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 208706075871.8558,
+      "exposure_s": 4.152742691555762e-08
+    },
+    {
+      "family_id": "family0089",
+      "split": "validation",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 225199970010.68024,
+      "exposure_s": 4.132044184146043e-08
+    },
+    {
+      "family_id": "family0090",
+      "split": "test",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 256358277041.54733,
+      "exposure_s": 4.133003539538077e-08
+    },
+    {
+      "family_id": "family0091",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 275958027334.3297,
+      "exposure_s": 4.1575521665721406e-08
+    },
+    {
+      "family_id": "family0092",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 286534251990.13916,
+      "exposure_s": 4.178088709824487e-08
+    },
+    {
+      "family_id": "family0093",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 310695052827.9853,
+      "exposure_s": 4.125795538358347e-08
+    },
+    {
+      "family_id": "family0094",
+      "split": "validation",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 335592428242.22754,
+      "exposure_s": 4.173543046135017e-08
+    },
+    {
+      "family_id": "family0095",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 357881585467.62036,
+      "exposure_s": 4.1673701673622195e-08
+    },
+    {
+      "family_id": "family0096",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 383568208145.23944,
+      "exposure_s": 4.1824235815529367e-08
+    },
+    {
+      "family_id": "family0097",
+      "split": "test",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 420384708293.1454,
+      "exposure_s": 4.1584418304784786e-08
+    },
+    {
+      "family_id": "family0098",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 470853397400.5744,
+      "exposure_s": 4.147015075950312e-08
+    },
+    {
+      "family_id": "family0099",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 484765650035.4824,
+      "exposure_s": 4.143443028789708e-08
+    },
+    {
+      "family_id": "family0100",
+      "split": "train",
+      "bias_v": -5.25,
+      "dose_rate_rad_s": 533989812784.44727,
+      "exposure_s": 4.13810738848281e-08
+    }
+  ],
+  "diode": "SMAJ400A",
+  "experimental_labels": false,
+  "measured_waveforms_read": false,
+  "pcd_samples_read": false,
+  "training_runs": 0,
+  "xyce_runs": 0,
+  "fitted_parameters": 0,
+  "radiation": "Synthetic Gaussian, peak at t=0, specified FWHM, negligible tails truncated at \u00b13 FWHM",
+  "scope": "Learning an assumed simulator; not independent experiments or experimental LOOCV",
+  "circuit": "Native report-node diode circuit; no cable model or extra capacitance",
+  "current_source": "Fixed-area ADE magnitude, cathode-to-anode; no load/bias feedback into carriers",
+  "units": {
+    "time_s": "s",
+    "voltage_v": "V",
+    "source_current_a": "A",
+    "radiation_dose_rate_rad_s": "rad(Si)/s"
+  },
+  "prompt_window_s": [
+    -2e-07,
+    1e-06
+  ],
+  "waveform_count": 200,
+  "partition_counts": {
+    "train": 160,
+    "validation": 20,
+    "test": 20
+  },
+  "completed_at_utc": "2026-11-01T05:54:30.512670+00:00"
+}

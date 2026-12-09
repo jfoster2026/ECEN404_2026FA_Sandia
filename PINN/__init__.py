@@ -1,1 +1,1 @@
-"""Carrier network, ADE and current-source construction."""
+"""Standalone PINN radiation-diode model."""

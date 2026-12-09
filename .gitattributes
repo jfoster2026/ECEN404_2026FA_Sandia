@@ -1,2 +1,5 @@
-# Preserve the audited export bytes and hashes on every checkout.
-results/final_project_record_20261201/** -text
+*.csv -text
+*.png -text
+*.pt -text
+PINN/data/data_27277.csv filter=lfs diff=lfs merge=lfs -text
+DPM/data/data_27277.csv filter=lfs diff=lfs merge=lfs -text
