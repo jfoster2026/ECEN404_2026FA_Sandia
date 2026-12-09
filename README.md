@@ -60,6 +60,10 @@ The command prints where it saved the prediction and plot. Outputs go into the m
 
 When you first download this project: The current `model.pt` file is the result of the loocv of just shot27271. This means the results you see if you run the `demo --shot 27283` command here may not be accurate to an actual loocv result of shot27283. For a fresh held-out prediction of shot 27283, the command to retrain is mentioned below.
 
+**An additional note:** Some paths shown in this README do not exist immediately after downloading the project. The setup command creates `.venv/`, while model runs automatically create their output directories, such as `PINN/results/`, `DPM/results/`, and run-specific `images/` or `folds/` folders when applicable. Training commands also create the corresponding checkpoint files.
+
+You do not need to create these output folders manually. The master-GUI application files are provided separately and must be placed as shown in the integration instructions.
+
 For **new PINN training and evaluation**, run:
 
 ```powershell
