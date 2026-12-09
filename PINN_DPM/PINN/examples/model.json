@@ -1,0 +1,32 @@
+{
+  "layers": 8,
+  "native_replay_bitwise_equal": true,
+  "neurons": 8,
+  "scope": "Inference-only held-out demonstration. Not an all-shots-trained predictor or continued training checkpoint.",
+  "shot_id": "shot27271",
+  "source_checkpoint_sha256": "a02518bd0803df67038eef2248715ba6eca3cdeb5d4df94882317775a94eb1df",
+  "source_study": "pinn_pcd1000_all21_20261105",
+  "training_shots": [
+    "shot27272",
+    "shot27273",
+    "shot27274",
+    "shot27275",
+    "shot27276",
+    "shot27277",
+    "shot27278",
+    "shot27279",
+    "shot27280",
+    "shot27281",
+    "shot27282",
+    "shot27283",
+    "shot27284",
+    "shot27285",
+    "shot27286",
+    "shot27287",
+    "shot27288",
+    "shot27289",
+    "shot27306",
+    "shot27307"
+  ],
+  "updates": 1000
+}
