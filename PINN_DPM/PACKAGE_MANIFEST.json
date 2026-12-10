@@ -1,0 +1,1412 @@
+{
+  "schema": "compact-pinn-dpm-release-v1",
+  "date": "2026-12-09",
+  "models": [
+    "PINN",
+    "DPM"
+  ],
+  "model_source_origin": "Extracted canonical native PINN/carrier/circuit and fixed DPM equations; no GUI or external simulator dependency.",
+  "measured_data": {
+    "count_per_model": 21,
+    "bytes_per_model": 408159988,
+    "storage": "original unchanged CSV; data_27277.csv uses Git LFS",
+    "original_files": [
+      {
+        "name": "data_27271.csv",
+        "bytes": 619212,
+        "sha256": "8cdd466d4ae07d8afbda3a2880fa0ded5ce3823d47dea65561a32cb23b633700"
+      },
+      {
+        "name": "data_27272.csv",
+        "bytes": 613671,
+        "sha256": "6386eac4b0fbe843a3f0b084f08bc0c2ebd44470fe4239ad68c9f4a2c17a2849"
+      },
+      {
+        "name": "data_27273.csv",
+        "bytes": 373872,
+        "sha256": "82c5e3856904416c4795eb56913affcce62a988ace654cdce6be1514736a1042"
+      },
+      {
+        "name": "data_27274.csv",
+        "bytes": 371199,
+        "sha256": "a6c4eea58a8c2651d8ba7ff4fe8ceec3ec7addb8da6546c46099c69d98f8f3ca"
+      },
+      {
+        "name": "data_27275.csv",
+        "bytes": 6216479,
+        "sha256": "a7e0d480ba1c9528bc92a13d79595c8ae60c6055acddaecf3f9e2b7c55547e6d"
+      },
+      {
+        "name": "data_27276.csv",
+        "bytes": 375073,
+        "sha256": "7a95f27b189dcec80421ad77b75d889e069808104972973739a19c9d06ee7df1"
+      },
+      {
+        "name": "data_27277.csv",
+        "bytes": 159776642,
+        "sha256": "cdd701ad75b91e26448c50c07f603cbed323abf87ad3930a730b193bddb3f2b1"
+      },
+      {
+        "name": "data_27278.csv",
+        "bytes": 3386205,
+        "sha256": "9462b0e791225accc98935b2f52c96fd5540710c20fca75d200e6a999f8007ff"
+      },
+      {
+        "name": "data_27279.csv",
+        "bytes": 15681045,
+        "sha256": "3867224d0c1b9b09b26bc2e92ba1f49ef7c1a2d1e1f24c202070c955b06c84e3"
+      },
+      {
+        "name": "data_27280.csv",
+        "bytes": 15792240,
+        "sha256": "4418d2d41d6cd640d66ffdb3b0d3498243fefdc4e34163a3299dcd283d6f01fe"
+      },
+      {
+        "name": "data_27281.csv",
+        "bytes": 16201461,
+        "sha256": "01a58c48366d67f510eb7ec4546a7d93ac57c66a428779f5b7d59912f907e9f2"
+      },
+      {
+        "name": "data_27282.csv",
+        "bytes": 31624846,
+        "sha256": "b51e5cc967db83fefe366c3bc4dc56e2815c2cf34ebecda5497f85f615d0923e"
+      },
+      {
+        "name": "data_27283.csv",
+        "bytes": 30785331,
+        "sha256": "fd0873e38f26c2ccd75924224fe9b3fc44c07cb3aaae922f12ab8f3f5638c5c8"
+      },
+      {
+        "name": "data_27284.csv",
+        "bytes": 1678681,
+        "sha256": "bdff5d56e51c92c40a07027467387ef7686f15584ed0b97ca6caff06b90193af"
+      },
+      {
+        "name": "data_27285.csv",
+        "bytes": 31910480,
+        "sha256": "708f47754968a85dc9482c1695ee301660ae34fdb5b86382da9f3c4276fcb045"
+      },
+      {
+        "name": "data_27286.csv",
+        "bytes": 15188914,
+        "sha256": "ee0319d922165bc83f6e09541f43617f8e7c3e2cba3852f7e215aa85160e21db"
+      },
+      {
+        "name": "data_27287.csv",
+        "bytes": 39621991,
+        "sha256": "4ea9cfe36334011129239a9b9b0a2a929df7dbfcebab50b21b9b70ea5cb7133b"
+      },
+      {
+        "name": "data_27288.csv",
+        "bytes": 1671034,
+        "sha256": "34df017a51e4059b52aed9604fa6402cb658ab0f5d07922abc8e45b6220d61ea"
+      },
+      {
+        "name": "data_27289.csv",
+        "bytes": 4165742,
+        "sha256": "dd61c1e1e4d8bd085f5784805ab3d5ff73525e38992970b6824ccd82fac227bc"
+      },
+      {
+        "name": "data_27306.csv",
+        "bytes": 16351116,
+        "sha256": "83db313e4beac11a77e8f13ec4f2cbc4d32332d1a71c20356667e5c7be42ee92"
+      },
+      {
+        "name": "data_27307.csv",
+        "bytes": 15754754,
+        "sha256": "b667ea1c8b73320360f8f40d544b4f35ddeb3e63388e28fad81569c8f97e575d"
+      }
+    ]
+  },
+  "synthetic_data": {
+    "count": 200,
+    "families": 100,
+    "location": "DPM/synthetic",
+    "source_study": "synthetic_smaj400a_200_20261101",
+    "copies_unchanged": true,
+    "scope": "Gaussian-input simulations, both load siblings stay together in splits"
+  },
+  "examples": {
+    "PINN": {
+      "images": 21,
+      "source_study": "pinn_pcd1000_all21_20261105",
+      "updates": 1000,
+      "heldout_unit": "whole measured shot",
+      "training_shots": 20,
+      "neurons": 8,
+      "layers": 8
+    },
+    "DPM": {
+      "images": 21,
+      "source_study": "bare_physics_photocurrent_calibrated_20261105",
+      "method": "fixed_ratio_1",
+      "trained": false,
+      "circuit_step_ns": 0.125
+    }
+  },
+  "verification": {
+    "model_equations": "AST identity and canonical numerical equivalence",
+    "heldout_response": "Mutation and missingness tests leave predictions unchanged",
+    "pinn_example": "3159 saved native current/voltage samples reproduced bitwise",
+    "master_gui": "Unmodified supplied smaj_models.py backend, actual staging/subprocess/output/transform/cache tests for both models",
+    "runtime_test_platform": "Linux/WSL Python3.12; Windows GUI discovery contract retained"
+  },
+  "files": {
+    ".gitattributes": {
+      "bytes": 129,
+      "sha256": "41a0f7a3307a6b737231fb3f3eee63832794a1d1131822850a29daf62cb0d994"
+    },
+    ".gitignore": {
+      "bytes": 99,
+      "sha256": "618222dd7f502dd7214ea090ae608cbb3ff1d9ecdebc0457e1289c81ffd02bc0"
+    },
+    "DPM/3Diodes.lib": {
+      "bytes": 1973,
+      "sha256": "ff65c8f41a55cf91d96b9cd9db6643f0c0b05ff2321d2679d0cb5cf232aa7a69"
+    },
+    "DPM/README.md": {
+      "bytes": 8979,
+      "sha256": "0f9d7762d72bffbe75f7e7a3052774c3cf2ae4554b2a62628a3f2bbc8a240fda"
+    },
+    "DPM/__init__.py": {
+      "bytes": 44,
+      "sha256": "c66bc340638dc6c92e844fd0ecb485cf62ee155eb069638c7d1abb71f25af18d"
+    },
+    "DPM/circuit.py": {
+      "bytes": 28087,
+      "sha256": "86cd9cc307dcecd2743a2176866d937e82fadadd5590ddeaf562e687c9183c51"
+    },
+    "DPM/conditions.csv": {
+      "bytes": 2842,
+      "sha256": "01e288750f1e9797cf3354e23480782a6387601aa8dbb6fdf14666c057a02bb8"
+    },
+    "DPM/data/data_27271.csv": {
+      "bytes": 619212,
+      "sha256": "8cdd466d4ae07d8afbda3a2880fa0ded5ce3823d47dea65561a32cb23b633700"
+    },
+    "DPM/data/data_27272.csv": {
+      "bytes": 613671,
+      "sha256": "6386eac4b0fbe843a3f0b084f08bc0c2ebd44470fe4239ad68c9f4a2c17a2849"
+    },
+    "DPM/data/data_27273.csv": {
+      "bytes": 373872,
+      "sha256": "82c5e3856904416c4795eb56913affcce62a988ace654cdce6be1514736a1042"
+    },
+    "DPM/data/data_27274.csv": {
+      "bytes": 371199,
+      "sha256": "a6c4eea58a8c2651d8ba7ff4fe8ceec3ec7addb8da6546c46099c69d98f8f3ca"
+    },
+    "DPM/data/data_27275.csv": {
+      "bytes": 6216479,
+      "sha256": "a7e0d480ba1c9528bc92a13d79595c8ae60c6055acddaecf3f9e2b7c55547e6d"
+    },
+    "DPM/data/data_27276.csv": {
+      "bytes": 375073,
+      "sha256": "7a95f27b189dcec80421ad77b75d889e069808104972973739a19c9d06ee7df1"
+    },
+    "DPM/data/data_27277.csv": {
+      "bytes": 159776642,
+      "sha256": "cdd701ad75b91e26448c50c07f603cbed323abf87ad3930a730b193bddb3f2b1"
+    },
+    "DPM/data/data_27278.csv": {
+      "bytes": 3386205,
+      "sha256": "9462b0e791225accc98935b2f52c96fd5540710c20fca75d200e6a999f8007ff"
+    },
+    "DPM/data/data_27279.csv": {
+      "bytes": 15681045,
+      "sha256": "3867224d0c1b9b09b26bc2e92ba1f49ef7c1a2d1e1f24c202070c955b06c84e3"
+    },
+    "DPM/data/data_27280.csv": {
+      "bytes": 15792240,
+      "sha256": "4418d2d41d6cd640d66ffdb3b0d3498243fefdc4e34163a3299dcd283d6f01fe"
+    },
+    "DPM/data/data_27281.csv": {
+      "bytes": 16201461,
+      "sha256": "01a58c48366d67f510eb7ec4546a7d93ac57c66a428779f5b7d59912f907e9f2"
+    },
+    "DPM/data/data_27282.csv": {
+      "bytes": 31624846,
+      "sha256": "b51e5cc967db83fefe366c3bc4dc56e2815c2cf34ebecda5497f85f615d0923e"
+    },
+    "DPM/data/data_27283.csv": {
+      "bytes": 30785331,
+      "sha256": "fd0873e38f26c2ccd75924224fe9b3fc44c07cb3aaae922f12ab8f3f5638c5c8"
+    },
+    "DPM/data/data_27284.csv": {
+      "bytes": 1678681,
+      "sha256": "bdff5d56e51c92c40a07027467387ef7686f15584ed0b97ca6caff06b90193af"
+    },
+    "DPM/data/data_27285.csv": {
+      "bytes": 31910480,
+      "sha256": "708f47754968a85dc9482c1695ee301660ae34fdb5b86382da9f3c4276fcb045"
+    },
+    "DPM/data/data_27286.csv": {
+      "bytes": 15188914,
+      "sha256": "ee0319d922165bc83f6e09541f43617f8e7c3e2cba3852f7e215aa85160e21db"
+    },
+    "DPM/data/data_27287.csv": {
+      "bytes": 39621991,
+      "sha256": "4ea9cfe36334011129239a9b9b0a2a929df7dbfcebab50b21b9b70ea5cb7133b"
+    },
+    "DPM/data/data_27288.csv": {
+      "bytes": 1671034,
+      "sha256": "34df017a51e4059b52aed9604fa6402cb658ab0f5d07922abc8e45b6220d61ea"
+    },
+    "DPM/data/data_27289.csv": {
+      "bytes": 4165742,
+      "sha256": "dd61c1e1e4d8bd085f5784805ab3d5ff73525e38992970b6824ccd82fac227bc"
+    },
+    "DPM/data/data_27306.csv": {
+      "bytes": 16351116,
+      "sha256": "83db313e4beac11a77e8f13ec4f2cbc4d32332d1a71c20356667e5c7be42ee92"
+    },
+    "DPM/data/data_27307.csv": {
+      "bytes": 15754754,
+      "sha256": "b667ea1c8b73320360f8f40d544b4f35ddeb3e63388e28fad81569c8f97e575d"
+    },
+    "DPM/data.py": {
+      "bytes": 15883,
+      "sha256": "b9c0730590b8e1b45171e0b7d36092a44b8e0424400720baaa56e98af0946a6c"
+    },
+    "DPM/examples/shot27271.png": {
+      "bytes": 60127,
+      "sha256": "56cb8f13afb558bf7033e928f158bd90b82e165df43a1b5867f0f7003a7616a2"
+    },
+    "DPM/examples/shot27272.png": {
+      "bytes": 47771,
+      "sha256": "439c45f355712872b5e9cda6316784b6021e0d26109ca38258224ad2cda34510"
+    },
+    "DPM/examples/shot27273.png": {
+      "bytes": 61478,
+      "sha256": "5ac474ae4b109eead47b0790100a3956d9736db5837dac866af8b970f161c022"
+    },
+    "DPM/examples/shot27274.png": {
+      "bytes": 70151,
+      "sha256": "0b4947c05814dbef1d4b2ccdcbf8b1c3e10e7ae1862b0aca550c78c6f4768f6c"
+    },
+    "DPM/examples/shot27275.png": {
+      "bytes": 54959,
+      "sha256": "ba25060162924e70ed78899f8b62ee8e9f332437a4a1097b2859b5d7ac195d4f"
+    },
+    "DPM/examples/shot27276.png": {
+      "bytes": 62491,
+      "sha256": "06a21f25eae69528d490f59838dc61d68f2a965abe13b8e5fffa40bdc63683b9"
+    },
+    "DPM/examples/shot27277.png": {
+      "bytes": 51100,
+      "sha256": "9ced930134bdb274a72fe9b9bccc439aa16c9e11e4bc3ea5f65e9c6f92ffa733"
+    },
+    "DPM/examples/shot27278.png": {
+      "bytes": 53096,
+      "sha256": "e3678862861dc3a5470ff84241958afbeb56be8292a9c3c11927bcfdb6744869"
+    },
+    "DPM/examples/shot27279.png": {
+      "bytes": 53281,
+      "sha256": "21ab1dc8bd88dc19ef033ab2ec96f970b17266a77a75871c31a326e0d6c7efc8"
+    },
+    "DPM/examples/shot27280.png": {
+      "bytes": 67551,
+      "sha256": "461f812f9130807a7382955d789a322f13c6557c761d7c965a27d76e262477a6"
+    },
+    "DPM/examples/shot27281.png": {
+      "bytes": 66544,
+      "sha256": "679a98ed88e3b62bc2e5a257a7752addaadfb8224542435bbea23823d83c641a"
+    },
+    "DPM/examples/shot27282.png": {
+      "bytes": 64585,
+      "sha256": "e1f85220525bc86d6781f082130d816b7f7ac9f102aa67dd35c3e3294b85b672"
+    },
+    "DPM/examples/shot27283.png": {
+      "bytes": 63199,
+      "sha256": "519cf39c76a7fe80a0380d440b835de8c610336b324e08daac1c670a149f8958"
+    },
+    "DPM/examples/shot27284.png": {
+      "bytes": 66455,
+      "sha256": "6f69f4818ef35abd3f0d19c2aa6ae452a93be7ded0bdb1fbe195f5558daeed1d"
+    },
+    "DPM/examples/shot27285.png": {
+      "bytes": 73522,
+      "sha256": "9318aca5821a978c83c322c08e00514e49693adb955d971888ed88d875ff4c55"
+    },
+    "DPM/examples/shot27286.png": {
+      "bytes": 52140,
+      "sha256": "e6675d005510c0744b3cd44b2d77165c6d1d4315d237b590c6a90f6b7187bdc7"
+    },
+    "DPM/examples/shot27287.png": {
+      "bytes": 61719,
+      "sha256": "8ddcb73035c673afee9a1abfea038b62111bad99a70c13f7ff831cff4908fe92"
+    },
+    "DPM/examples/shot27288.png": {
+      "bytes": 69540,
+      "sha256": "acd7ffae34ecbd2d8c1152b1724ea86d8d0dd55f0bea38da385aba349612e053"
+    },
+    "DPM/examples/shot27289.png": {
+      "bytes": 71801,
+      "sha256": "0b778338aff1cb5e56ae4a2724288c102cca0b91a5794f0746f04d80815c7f19"
+    },
+    "DPM/examples/shot27306.png": {
+      "bytes": 55635,
+      "sha256": "e622382ce7d15770f773c4ece3232a248a89b503f153a80eda804f8e7e8f6ba9"
+    },
+    "DPM/examples/shot27307.png": {
+      "bytes": 48245,
+      "sha256": "a40dc88b35ca72a1e4e610c0eebc988d492a4f963455b7253feb373d2395718f"
+    },
+    "DPM/model.py": {
+      "bytes": 30280,
+      "sha256": "aa9ddc11f5c1bad3309be106c0f486a25d5ac9fcbf2cf01156926cbce99801a8"
+    },
+    "DPM/requirements.txt": {
+      "bytes": 74,
+      "sha256": "81589e4955db90e7c09e024182df12ef3b08ef33123f0faa99fc03f5dcabce5b"
+    },
+    "DPM/run.py": {
+      "bytes": 7200,
+      "sha256": "6c8502de76fd4f3fd3ab264c2a82e160b1844670f5d790b7eb56e78a4e76694d"
+    },
+    "DPM/synthetic/index.csv": {
+      "bytes": 45003,
+      "sha256": "4701f0a65093a9b162b942d2e7f138fe0d6ab710425d1babe8985fe170e7fe90"
+    },
+    "DPM/synthetic/manifest.json": {
+      "bytes": 21781,
+      "sha256": "f693a569830d9686aea50e9a9942c0751c47da28321a8504d2362e901af5b0ab"
+    },
+    "DPM/synthetic/waveforms/family0001_1Mohm.csv": {
+      "bytes": 288863,
+      "sha256": "ba11d403dc6bac630275f9a3011443908baf696f4e170d151cf1e4c048c1e134"
+    },
+    "DPM/synthetic/waveforms/family0001_81p3ohm.csv": {
+      "bytes": 295575,
+      "sha256": "60fd12f256f59bd97a2f8b1477510748c8306a354938a8a5b90f0198b0605266"
+    },
+    "DPM/synthetic/waveforms/family0002_1Mohm.csv": {
+      "bytes": 292550,
+      "sha256": "5e32b7442e0b2605cbb208573bc16391da27cdcf218be7d35fe8e0902be48f5d"
+    },
+    "DPM/synthetic/waveforms/family0002_81p3ohm.csv": {
+      "bytes": 304993,
+      "sha256": "ddcd8836c9e9f5c324b9e9470def07aa575e303c3c337196335e8910977bf356"
+    },
+    "DPM/synthetic/waveforms/family0003_1Mohm.csv": {
+      "bytes": 288618,
+      "sha256": "441b72f8c05af9a3bed9c55da83672b194c79af9b31a4511c3e9c1e2b9d695f5"
+    },
+    "DPM/synthetic/waveforms/family0003_81p3ohm.csv": {
+      "bytes": 301159,
+      "sha256": "87e4c63ddaff9fa5e541f00447e045ac510d9afb7a55ae0591f53fee9f1a7c7b"
+    },
+    "DPM/synthetic/waveforms/family0004_1Mohm.csv": {
+      "bytes": 292298,
+      "sha256": "c22771b234f4fd91fe9e8db525f3cc6d9e2ac4f5e7c303b70b2f0c32c53e480f"
+    },
+    "DPM/synthetic/waveforms/family0004_81p3ohm.csv": {
+      "bytes": 304724,
+      "sha256": "4798d95b01a36a0a2e341f8bc1fd252fd119051bb7d840515b5911d1e4452569"
+    },
+    "DPM/synthetic/waveforms/family0005_1Mohm.csv": {
+      "bytes": 289281,
+      "sha256": "bdc9d1b39d403e8d418d5761e3c0ab5c51c2860847d2d7303e106e9a59f438d1"
+    },
+    "DPM/synthetic/waveforms/family0005_81p3ohm.csv": {
+      "bytes": 301774,
+      "sha256": "47bfc90148c2ca702133aff6143a9516ced4d02a58aa7455b131ad8549ee55ff"
+    },
+    "DPM/synthetic/waveforms/family0006_1Mohm.csv": {
+      "bytes": 289278,
+      "sha256": "2ecca148a4230806f5d1205f72d8a123c366b02d297c1a6bf4b41939041b8c71"
+    },
+    "DPM/synthetic/waveforms/family0006_81p3ohm.csv": {
+      "bytes": 301752,
+      "sha256": "de7fc090b02f9182322d47756a55c457589dba60545eb3197feba6e225c02c4c"
+    },
+    "DPM/synthetic/waveforms/family0007_1Mohm.csv": {
+      "bytes": 288841,
+      "sha256": "3d15e9693a4984746091a7d5d2a3b1613d7c2ee5dbc4bed4755bb3f9e568606f"
+    },
+    "DPM/synthetic/waveforms/family0007_81p3ohm.csv": {
+      "bytes": 295537,
+      "sha256": "d9a16d8d31d926f67aa37ab0775c114d4c0226c4ed39bf7f0654b0310fbb366c"
+    },
+    "DPM/synthetic/waveforms/family0008_1Mohm.csv": {
+      "bytes": 289511,
+      "sha256": "88b4c14a5540748f06c192f598a9e447e361a67fc0764bcbd1ca4f5801e6d4ff"
+    },
+    "DPM/synthetic/waveforms/family0008_81p3ohm.csv": {
+      "bytes": 301978,
+      "sha256": "a79745dfae7ae875ee4d8827980f1fbad9c021c60dc2474b1e6bf03e7b7779b1"
+    },
+    "DPM/synthetic/waveforms/family0009_1Mohm.csv": {
+      "bytes": 296481,
+      "sha256": "66ff54246cfd0f8835876f9823007805ac519db5d27850870ffbbd725687e7c9"
+    },
+    "DPM/synthetic/waveforms/family0009_81p3ohm.csv": {
+      "bytes": 308945,
+      "sha256": "61e540bd642e9d5a7ad4837681ec7519559662e5b6ff2c26171104df5c5c811e"
+    },
+    "DPM/synthetic/waveforms/family0010_1Mohm.csv": {
+      "bytes": 289268,
+      "sha256": "8f5ffcdcfaa8a98f4391909114f007da99ea7d98226f30ff320d71b462f339d4"
+    },
+    "DPM/synthetic/waveforms/family0010_81p3ohm.csv": {
+      "bytes": 301729,
+      "sha256": "efe8f0356eed2b6bb24b075f8d692518162e0a1987edec20b50244e7112c1a6c"
+    },
+    "DPM/synthetic/waveforms/family0011_1Mohm.csv": {
+      "bytes": 288942,
+      "sha256": "40cf985b3fef4bcae3e6703ea022671b1ada0f9bc7d3ada5ac4d0f9843672005"
+    },
+    "DPM/synthetic/waveforms/family0011_81p3ohm.csv": {
+      "bytes": 301379,
+      "sha256": "73af0c0699ea83d77e7034cb4730bfe025af6a5bebbfe6a125f520697b194781"
+    },
+    "DPM/synthetic/waveforms/family0012_1Mohm.csv": {
+      "bytes": 295680,
+      "sha256": "7c1d82caac8e3c9fc6a52cd7ecd5790e6fe160b9bdc89f772fa9df8d567888fc"
+    },
+    "DPM/synthetic/waveforms/family0012_81p3ohm.csv": {
+      "bytes": 308118,
+      "sha256": "2afe4ffb01e67d53605e8112fd5dcc97071ba6dfaf91903ad72cfe59301fecc1"
+    },
+    "DPM/synthetic/waveforms/family0013_1Mohm.csv": {
+      "bytes": 288797,
+      "sha256": "0b971c7c63daad1918e56d6b0d6c7dbe2608195854e725754eaf6af04f6b853d"
+    },
+    "DPM/synthetic/waveforms/family0013_81p3ohm.csv": {
+      "bytes": 301288,
+      "sha256": "ef2ec562494337158eee0fbe4a40c3428205cc70a4bc21be317e9af1d9c2dfd0"
+    },
+    "DPM/synthetic/waveforms/family0014_1Mohm.csv": {
+      "bytes": 289077,
+      "sha256": "837844ae983e2ab9869a1fdd736bc7e427354df627b7dff34d697fa0e28b8a35"
+    },
+    "DPM/synthetic/waveforms/family0014_81p3ohm.csv": {
+      "bytes": 301536,
+      "sha256": "dcb32f216a9e92d54ee19029ec3b52a48b47356caeb2d68a7ee2e9e8bbda5cdb"
+    },
+    "DPM/synthetic/waveforms/family0015_1Mohm.csv": {
+      "bytes": 288168,
+      "sha256": "23bc2ae995b52a20770b62fc228a547ac4b9467d26de138b183d6b6e42f4f089"
+    },
+    "DPM/synthetic/waveforms/family0015_81p3ohm.csv": {
+      "bytes": 294836,
+      "sha256": "4914cf02ac4668adb1cf2f6c6fc778384ce1d6a257eb89c1fc5b26da44cb6bd3"
+    },
+    "DPM/synthetic/waveforms/family0016_1Mohm.csv": {
+      "bytes": 288866,
+      "sha256": "f2554d99cbb02a37cce8895fe7fe6d5f06175aa4148c2d74d58f4e632ab36d6c"
+    },
+    "DPM/synthetic/waveforms/family0016_81p3ohm.csv": {
+      "bytes": 301331,
+      "sha256": "3d683f98818e2d8ee63084f77520a255cbf38d57f888bc7120b7e0121b4f5113"
+    },
+    "DPM/synthetic/waveforms/family0017_1Mohm.csv": {
+      "bytes": 289256,
+      "sha256": "3504dde810b9cf25c3ccc6a708be75014d124d1f210288f7a9beb731374be398"
+    },
+    "DPM/synthetic/waveforms/family0017_81p3ohm.csv": {
+      "bytes": 301722,
+      "sha256": "93ffc4882f1f7a1f5e723eb5a862dcf41f25f92a162a7ba637873a120e063d1e"
+    },
+    "DPM/synthetic/waveforms/family0018_1Mohm.csv": {
+      "bytes": 288927,
+      "sha256": "10ae66a593fd8c705616b5d90b6601ef0c45ff7ac0a3dd4222d6983700d6afec"
+    },
+    "DPM/synthetic/waveforms/family0018_81p3ohm.csv": {
+      "bytes": 301418,
+      "sha256": "d5bf8e36b5705fb9a79030f08fbad99b095c5e87641b4dfbc521544757baad9c"
+    },
+    "DPM/synthetic/waveforms/family0019_1Mohm.csv": {
+      "bytes": 289359,
+      "sha256": "c0556e6a4b7b951829173b1824ead7d206bd2f14b807a5a8b2fe1f6bd018e6c0"
+    },
+    "DPM/synthetic/waveforms/family0019_81p3ohm.csv": {
+      "bytes": 301800,
+      "sha256": "5525c3204426a60f60dce944541de7f24a82b31df0290c19c5c73870f6445a89"
+    },
+    "DPM/synthetic/waveforms/family0020_1Mohm.csv": {
+      "bytes": 288859,
+      "sha256": "39ca0fb3dae29eb669bde733e34884baea55e22fea77e9fb15052b29ac717c11"
+    },
+    "DPM/synthetic/waveforms/family0020_81p3ohm.csv": {
+      "bytes": 295575,
+      "sha256": "bea3012d4e34d7a8ca6bafcecd43d4d0f167d90bf9ab4e8dd980b744741a825e"
+    },
+    "DPM/synthetic/waveforms/family0021_1Mohm.csv": {
+      "bytes": 290860,
+      "sha256": "3211779f664190fb61706e005190129208ed4981725ce682326c620c37334a82"
+    },
+    "DPM/synthetic/waveforms/family0021_81p3ohm.csv": {
+      "bytes": 303337,
+      "sha256": "23672213ba6174491d38aae47eab8fb0f37dedb947c09a7b3a762c2d408ee15b"
+    },
+    "DPM/synthetic/waveforms/family0022_1Mohm.csv": {
+      "bytes": 288502,
+      "sha256": "612e9cf5439cc773c1e15bcd4a5a0ae5bec8244e9a46c43b1ecf961127f53152"
+    },
+    "DPM/synthetic/waveforms/family0022_81p3ohm.csv": {
+      "bytes": 300971,
+      "sha256": "872482f921505a0dca84154181eb1734d6bd8bf57a58500e684936d64798bc54"
+    },
+    "DPM/synthetic/waveforms/family0023_1Mohm.csv": {
+      "bytes": 289051,
+      "sha256": "ce2ac28dc0b81b100865030fdf15301430d0bc8c4e6baea066eff07ac11d5e1c"
+    },
+    "DPM/synthetic/waveforms/family0023_81p3ohm.csv": {
+      "bytes": 301501,
+      "sha256": "39ac9e712940b390866b68e8a6e4f60d22d27b61cb690a41b67e97af996e3479"
+    },
+    "DPM/synthetic/waveforms/family0024_1Mohm.csv": {
+      "bytes": 289021,
+      "sha256": "1d18de8c08baf66e74662f4a0d91cb41dbeb9de564dd586ce6a5887528d9a0eb"
+    },
+    "DPM/synthetic/waveforms/family0024_81p3ohm.csv": {
+      "bytes": 301477,
+      "sha256": "a9d360fdb915d177e9cdf6a16aa59a2917e5fb96a6e372a0566b505351a49888"
+    },
+    "DPM/synthetic/waveforms/family0025_1Mohm.csv": {
+      "bytes": 288652,
+      "sha256": "eec6d8c1c5a2f94a69332387d75f6f5bac95c6236d7496f671a5ef3d09575d2a"
+    },
+    "DPM/synthetic/waveforms/family0025_81p3ohm.csv": {
+      "bytes": 301097,
+      "sha256": "effaa584edf7e99f0d034dd7641c3d51409096b0d4e19c6d5f78b0b6f5318e93"
+    },
+    "DPM/synthetic/waveforms/family0026_1Mohm.csv": {
+      "bytes": 295374,
+      "sha256": "7afc7922c5e9d870d603714abe71e626b2ead61846b614bd39e68ed270d3939c"
+    },
+    "DPM/synthetic/waveforms/family0026_81p3ohm.csv": {
+      "bytes": 307775,
+      "sha256": "438ccd09860799ca620c7b0fe84bfdaa43ae77b54549373e5a3c65ed7d22591e"
+    },
+    "DPM/synthetic/waveforms/family0027_1Mohm.csv": {
+      "bytes": 289074,
+      "sha256": "7ac60f40f1b497ee2a3654c97df7d6edcae0fa41368c1b26ab30b15b7d22a87d"
+    },
+    "DPM/synthetic/waveforms/family0027_81p3ohm.csv": {
+      "bytes": 301497,
+      "sha256": "28a1991814ce889610148d6ea96b8cccb0b5f40d20ac0c31e17612f2460fac61"
+    },
+    "DPM/synthetic/waveforms/family0028_1Mohm.csv": {
+      "bytes": 288795,
+      "sha256": "9d2acdc2adff31b20fda992c7a05744d358e318400e1cfd833edc519240259a1"
+    },
+    "DPM/synthetic/waveforms/family0028_81p3ohm.csv": {
+      "bytes": 301214,
+      "sha256": "937e618984347aa1aec2550d45e4e6eb2e925cfcf2f59789f91ae175081c10ed"
+    },
+    "DPM/synthetic/waveforms/family0029_1Mohm.csv": {
+      "bytes": 288515,
+      "sha256": "c27047d2e382045f0f56247802351f62e8b47e02df92d2da7ef6ce75a2da3c07"
+    },
+    "DPM/synthetic/waveforms/family0029_81p3ohm.csv": {
+      "bytes": 300936,
+      "sha256": "648350da912c151b21231b4d315848ba4836f11c398e343bcace25127615f500"
+    },
+    "DPM/synthetic/waveforms/family0030_1Mohm.csv": {
+      "bytes": 288981,
+      "sha256": "e509fc257e0bb4b2c8fe643dfbc575407210f0db5bf982d1fed74e227616c83d"
+    },
+    "DPM/synthetic/waveforms/family0030_81p3ohm.csv": {
+      "bytes": 301454,
+      "sha256": "5607391d1104907e498880819031891103d451aaa28ae756f0160bf443a39019"
+    },
+    "DPM/synthetic/waveforms/family0031_1Mohm.csv": {
+      "bytes": 289132,
+      "sha256": "37dd054a75819500d19acf7de14b175a77696db68530e56649af1fea2467acaa"
+    },
+    "DPM/synthetic/waveforms/family0031_81p3ohm.csv": {
+      "bytes": 301613,
+      "sha256": "9feababa0e60da9e24dce304a80ee62c4e7ac1bfe1038b39117824aaf8c17c47"
+    },
+    "DPM/synthetic/waveforms/family0032_1Mohm.csv": {
+      "bytes": 293556,
+      "sha256": "abef96eadda05888180ba20dae1223319e7dc9801dbb7fd3878efefd94068e70"
+    },
+    "DPM/synthetic/waveforms/family0032_81p3ohm.csv": {
+      "bytes": 305971,
+      "sha256": "ec087e4b4e972e45104ae8654908c57d480906f071b28df32f671a9585b074b7"
+    },
+    "DPM/synthetic/waveforms/family0033_1Mohm.csv": {
+      "bytes": 295234,
+      "sha256": "c8f6ee62998d785874b237938a2cb016b333f9e16b75c2882a8d51cccee69e3e"
+    },
+    "DPM/synthetic/waveforms/family0033_81p3ohm.csv": {
+      "bytes": 307625,
+      "sha256": "879a7f7403e3791785f9c73049bf99e6170fc5f8dd737a5603f618346fcaa1e9"
+    },
+    "DPM/synthetic/waveforms/family0034_1Mohm.csv": {
+      "bytes": 289253,
+      "sha256": "b01bcfc7d4abd49453da8971766d71d9565df3fb0964887de047403770c0af29"
+    },
+    "DPM/synthetic/waveforms/family0034_81p3ohm.csv": {
+      "bytes": 301687,
+      "sha256": "41b61e2f13fb438457ae4fbe14a94cf36a15fd03c36abce50ec98d317578f0b5"
+    },
+    "DPM/synthetic/waveforms/family0035_1Mohm.csv": {
+      "bytes": 288740,
+      "sha256": "cddb1d6183a4b41f567400b180a4dc7aeb0530ddbc21bc65be188acc3e7e68f6"
+    },
+    "DPM/synthetic/waveforms/family0035_81p3ohm.csv": {
+      "bytes": 301191,
+      "sha256": "e13702a2d4aa8af48b33ca2778a6898b4320845d72b3d7dde9c1fd0fc8c0fa07"
+    },
+    "DPM/synthetic/waveforms/family0036_1Mohm.csv": {
+      "bytes": 288594,
+      "sha256": "e8fe4b927b87fccb8623e25c131cefbfa8f99b7756d0fae426c15b6f9808addb"
+    },
+    "DPM/synthetic/waveforms/family0036_81p3ohm.csv": {
+      "bytes": 301051,
+      "sha256": "4450198a60c0706130919bc161642fdfa148b4740226e1ee88865290e1906fdb"
+    },
+    "DPM/synthetic/waveforms/family0037_1Mohm.csv": {
+      "bytes": 288403,
+      "sha256": "4ade3bbc92959034bdc7a40bff5c772b55f5951db45b19f174d0baa91478b16e"
+    },
+    "DPM/synthetic/waveforms/family0037_81p3ohm.csv": {
+      "bytes": 295058,
+      "sha256": "20e72da38660885737df2cb2dca9b4d7faefd6663fc26dbc64ed8e34e36af834"
+    },
+    "DPM/synthetic/waveforms/family0038_1Mohm.csv": {
+      "bytes": 288584,
+      "sha256": "769f7754c3c08173e47fdb713b5a1cf63c6435b96d6f3b197adbcce51bf8b82c"
+    },
+    "DPM/synthetic/waveforms/family0038_81p3ohm.csv": {
+      "bytes": 300979,
+      "sha256": "ab86ad807094cb6de77c80994042ec52ba32e8960445a0a3980585ad4960847e"
+    },
+    "DPM/synthetic/waveforms/family0039_1Mohm.csv": {
+      "bytes": 293827,
+      "sha256": "882928969b0df0190aa3523efc87ec474afbc55a85fd66a65502b4ad37f6f6b1"
+    },
+    "DPM/synthetic/waveforms/family0039_81p3ohm.csv": {
+      "bytes": 306256,
+      "sha256": "3ecb48253bf8b5c3e4f6759622d9758adfc5ebc76b03fbff39747d9ea60b8ccc"
+    },
+    "DPM/synthetic/waveforms/family0040_1Mohm.csv": {
+      "bytes": 289394,
+      "sha256": "92d01ee72edd40c3a4dd5a058ffc76cf4df992bf3570a1b087babb0c875b9b2f"
+    },
+    "DPM/synthetic/waveforms/family0040_81p3ohm.csv": {
+      "bytes": 301844,
+      "sha256": "5ea2b856c0c5cb7de173449b09e34d6da5411b90af5fec1c426a58e189c927d0"
+    },
+    "DPM/synthetic/waveforms/family0041_1Mohm.csv": {
+      "bytes": 289442,
+      "sha256": "10b9671ade8f181c55f578ba2d3ee84758b420ab2efa05894614f73ac9011da3"
+    },
+    "DPM/synthetic/waveforms/family0041_81p3ohm.csv": {
+      "bytes": 301868,
+      "sha256": "4c2c86e746c2f6ea6c93389ce47fd3ad6d309e0111696c132c4fe7937125db41"
+    },
+    "DPM/synthetic/waveforms/family0042_1Mohm.csv": {
+      "bytes": 295520,
+      "sha256": "e81b397013b6e7ab89ff5a1c0025519536aeb86afafd0029d27cf5e78adbdd9b"
+    },
+    "DPM/synthetic/waveforms/family0042_81p3ohm.csv": {
+      "bytes": 307864,
+      "sha256": "7bacf71c18bbac092ebdf37fdf94d619c1edf16bb05c98594305908dd1d9e863"
+    },
+    "DPM/synthetic/waveforms/family0043_1Mohm.csv": {
+      "bytes": 289421,
+      "sha256": "c211095a31ac534f0476059b6d168a1a6e156e8ea4cd12ad528da00bb6115e54"
+    },
+    "DPM/synthetic/waveforms/family0043_81p3ohm.csv": {
+      "bytes": 301883,
+      "sha256": "a93aa430a69000ee63c9777c180057737a6c82d41496e3b373e4d9164dfba23d"
+    },
+    "DPM/synthetic/waveforms/family0044_1Mohm.csv": {
+      "bytes": 288077,
+      "sha256": "a4278c581e1b6150436459ee98792010a6affea1b0ae267a5798557a711d54a7"
+    },
+    "DPM/synthetic/waveforms/family0044_81p3ohm.csv": {
+      "bytes": 300541,
+      "sha256": "0725e6862b68d6c4548ee24b79e0a442b226990cb3b3d54b3337d84acc5769f8"
+    },
+    "DPM/synthetic/waveforms/family0045_1Mohm.csv": {
+      "bytes": 295303,
+      "sha256": "276a316e648a07451269f33e127dc42c8f1ba88d54ce914d5f26d66a20092751"
+    },
+    "DPM/synthetic/waveforms/family0045_81p3ohm.csv": {
+      "bytes": 307705,
+      "sha256": "ad8428ada726106368584078b78dca9685b9e82251c93d0617a1a7ed0ce5f031"
+    },
+    "DPM/synthetic/waveforms/family0046_1Mohm.csv": {
+      "bytes": 298194,
+      "sha256": "6d1074cb4ab9ae0f4ae3cd959c4e837d909406a71d4cfb6a59c4a80c25d5a076"
+    },
+    "DPM/synthetic/waveforms/family0046_81p3ohm.csv": {
+      "bytes": 310586,
+      "sha256": "9cd0efeb8730959e56db58ae072b4168faee4ebd17f5ecffba19454354c7b740"
+    },
+    "DPM/synthetic/waveforms/family0047_1Mohm.csv": {
+      "bytes": 288529,
+      "sha256": "098688c3a09fb33efa4b39b4ed39d1bb1262e303c6997c952198d4933c299cc4"
+    },
+    "DPM/synthetic/waveforms/family0047_81p3ohm.csv": {
+      "bytes": 300990,
+      "sha256": "83e61b4ff7dc71b433e5ada17841f0e105ffb93884b9d37bad9749ed3e252151"
+    },
+    "DPM/synthetic/waveforms/family0048_1Mohm.csv": {
+      "bytes": 288201,
+      "sha256": "3b337fe8658f1fc561cb2068db46bbee1d209ed7353eccdb9f8cf42496774b9e"
+    },
+    "DPM/synthetic/waveforms/family0048_81p3ohm.csv": {
+      "bytes": 300625,
+      "sha256": "d1ce2dd1b5b3352e469b7fce306d9cd03f574ddbc9f13aeb4027fa0039aabbb8"
+    },
+    "DPM/synthetic/waveforms/family0049_1Mohm.csv": {
+      "bytes": 293406,
+      "sha256": "363545b86ba9cbc31fd2e54177662980c41542b08aa01e8e211d865e21ceaf60"
+    },
+    "DPM/synthetic/waveforms/family0049_81p3ohm.csv": {
+      "bytes": 305798,
+      "sha256": "5a846e25c7c1b3c237e519c9f0a26ab36ad8719e33d17472360eb8592cefa275"
+    },
+    "DPM/synthetic/waveforms/family0050_1Mohm.csv": {
+      "bytes": 296110,
+      "sha256": "25b033e9c419acd2067a26f77a9d1f637f2bc850ee8e5abf59405ac66524a0e7"
+    },
+    "DPM/synthetic/waveforms/family0050_81p3ohm.csv": {
+      "bytes": 308509,
+      "sha256": "bb42865b1f254ae0244d7faddb63c6b6d5729d62de59ac63dc9c59fb41249978"
+    },
+    "DPM/synthetic/waveforms/family0051_1Mohm.csv": {
+      "bytes": 284441,
+      "sha256": "ac88d6050f11625e5a62a79ce05696372a69dca4f93ca26e22be71384c658673"
+    },
+    "DPM/synthetic/waveforms/family0051_81p3ohm.csv": {
+      "bytes": 308510,
+      "sha256": "cacfa904c4ac69f47ff0b4341887286903a8f68116273bff009c27043a0c921b"
+    },
+    "DPM/synthetic/waveforms/family0052_1Mohm.csv": {
+      "bytes": 277255,
+      "sha256": "f822c0d24f78875562260b484744d3fb261078f2af42b9ef4e3ff4ff867d396e"
+    },
+    "DPM/synthetic/waveforms/family0052_81p3ohm.csv": {
+      "bytes": 301354,
+      "sha256": "a47953f6d5791ae18c4c6b00f317b79c8957cdae636652f65d921b8c2fe75b02"
+    },
+    "DPM/synthetic/waveforms/family0053_1Mohm.csv": {
+      "bytes": 276707,
+      "sha256": "bd901993d1b2530c7ef0d30e882de2af5d4e62d37e398bb3e3fdc3f1c842bd4b"
+    },
+    "DPM/synthetic/waveforms/family0053_81p3ohm.csv": {
+      "bytes": 300860,
+      "sha256": "fcb6c1757029197bc48d15cb55df527d2bd202666a0e70ca0214b6c4fa95917d"
+    },
+    "DPM/synthetic/waveforms/family0054_1Mohm.csv": {
+      "bytes": 283420,
+      "sha256": "3404a051f4057cb2308be4ed1594f4941fdb4b45ced305da354a57d9543c3274"
+    },
+    "DPM/synthetic/waveforms/family0054_81p3ohm.csv": {
+      "bytes": 307517,
+      "sha256": "a8636e18efee7e20185679b7fe74f302bba97b85f569e241f2d7bfc94cfbc8bf"
+    },
+    "DPM/synthetic/waveforms/family0055_1Mohm.csv": {
+      "bytes": 277544,
+      "sha256": "ccb61a7a4a188b09f26b64ee181a210939470431c4ac0a3a93600f6905fd5b5b"
+    },
+    "DPM/synthetic/waveforms/family0055_81p3ohm.csv": {
+      "bytes": 301712,
+      "sha256": "718b7f17e43813ba0478238a4653f6b09afdb0b57c1405f506bb23f80aa10968"
+    },
+    "DPM/synthetic/waveforms/family0056_1Mohm.csv": {
+      "bytes": 276805,
+      "sha256": "f1e5b73d7461a7249b8a59271563810201e418d286b8c41a20f94ec4b02ad4a4"
+    },
+    "DPM/synthetic/waveforms/family0056_81p3ohm.csv": {
+      "bytes": 300908,
+      "sha256": "29a3e1312ddddf50904155664f2f9334306ed1f13a52a53cf43b3f57a51f0004"
+    },
+    "DPM/synthetic/waveforms/family0057_1Mohm.csv": {
+      "bytes": 277273,
+      "sha256": "d128997de04ab7c3f26957baf08c47af194810092e2ef63eb5d8a3fe4e89150d"
+    },
+    "DPM/synthetic/waveforms/family0057_81p3ohm.csv": {
+      "bytes": 301427,
+      "sha256": "0d2fe35eedb197213cf166e91f219eb37aa8040cbfa5ca74d61746c44951252b"
+    },
+    "DPM/synthetic/waveforms/family0058_1Mohm.csv": {
+      "bytes": 277274,
+      "sha256": "7e3b4a8b9646afd31011c56fae1eb8292a052d95d103e333a6cbc4f1192f2c32"
+    },
+    "DPM/synthetic/waveforms/family0058_81p3ohm.csv": {
+      "bytes": 301417,
+      "sha256": "c783c6b63eda1890b68e653907b1eb486c56892a68a4932249958c858021e3f0"
+    },
+    "DPM/synthetic/waveforms/family0059_1Mohm.csv": {
+      "bytes": 277173,
+      "sha256": "a5e5ddd75e78e7b8f088937721d4bea47e75d1a790aaac659b2942555cd77ceb"
+    },
+    "DPM/synthetic/waveforms/family0059_81p3ohm.csv": {
+      "bytes": 301292,
+      "sha256": "ebbb9fc4e9d7d5fac945c8e7d114f42ef9818086a1e9798e2692f499292d96ac"
+    },
+    "DPM/synthetic/waveforms/family0060_1Mohm.csv": {
+      "bytes": 277332,
+      "sha256": "2f8d6926a0257abf32aed4285166f015e2dcc08c2157f6d28b42ab12a5fcf121"
+    },
+    "DPM/synthetic/waveforms/family0060_81p3ohm.csv": {
+      "bytes": 301509,
+      "sha256": "1309b0b4118a542d5b8bc39b6f4e028b2437839cdbae1c55fbf6b463493d6e84"
+    },
+    "DPM/synthetic/waveforms/family0061_1Mohm.csv": {
+      "bytes": 277260,
+      "sha256": "5f1a3c76299f17d0ea31a5c5b9935304e65fe67545d950de7db1c7020cafdfae"
+    },
+    "DPM/synthetic/waveforms/family0061_81p3ohm.csv": {
+      "bytes": 301374,
+      "sha256": "7f066b9b762d6994582787c786510a474b2a6ad1fd216cdf8f5b52fa2fa46e54"
+    },
+    "DPM/synthetic/waveforms/family0062_1Mohm.csv": {
+      "bytes": 276805,
+      "sha256": "c97ee4d0a02b061023896bbb6c5a707a9fa2a20148794a94a073e3684cea3227"
+    },
+    "DPM/synthetic/waveforms/family0062_81p3ohm.csv": {
+      "bytes": 300905,
+      "sha256": "eeea7da251ed17cc2e9e6ba7ed01d617a270fff5aa3cd7141f72d2db236ab258"
+    },
+    "DPM/synthetic/waveforms/family0063_1Mohm.csv": {
+      "bytes": 283471,
+      "sha256": "323a9a226e3a730908ea1008d719a01575fcb013d4568a4414336975d2b150cb"
+    },
+    "DPM/synthetic/waveforms/family0063_81p3ohm.csv": {
+      "bytes": 307523,
+      "sha256": "afd6b006498232460f34b4a8fba61b095f3c0daf2007991aefcbe337dcfffeca"
+    },
+    "DPM/synthetic/waveforms/family0064_1Mohm.csv": {
+      "bytes": 283443,
+      "sha256": "0a8ba26c73e8645c17269fe364752b3e9e5fabb792a263536602c345a249a416"
+    },
+    "DPM/synthetic/waveforms/family0064_81p3ohm.csv": {
+      "bytes": 307514,
+      "sha256": "b8cabc58372a0117ca9aa3d5a1f78a8a24be14f319ddf119a511b23de39afb35"
+    },
+    "DPM/synthetic/waveforms/family0065_1Mohm.csv": {
+      "bytes": 283585,
+      "sha256": "318e39575579cb0071be2b056a1938494477e440f3e77402404c6288485eb08f"
+    },
+    "DPM/synthetic/waveforms/family0065_81p3ohm.csv": {
+      "bytes": 307628,
+      "sha256": "9b8535835fd6cb1859a623034ec0524ff9c24b0dc729578b70e8aad6f72572d0"
+    },
+    "DPM/synthetic/waveforms/family0066_1Mohm.csv": {
+      "bytes": 278985,
+      "sha256": "33780e3787ea4d22f0fd8ee66f4ad2b37c63f376c058e7c6e6cd661bfdd54ff6"
+    },
+    "DPM/synthetic/waveforms/family0066_81p3ohm.csv": {
+      "bytes": 303035,
+      "sha256": "6e50c6f24cb30c039e67657bf4e1f1855e8291114aec18b8b4d33691325d2b98"
+    },
+    "DPM/synthetic/waveforms/family0067_1Mohm.csv": {
+      "bytes": 277372,
+      "sha256": "70780d34d909b42a6d2bc15a57fd7e4ac62df9a5ae275700aaf086d7cb5c8f49"
+    },
+    "DPM/synthetic/waveforms/family0067_81p3ohm.csv": {
+      "bytes": 301492,
+      "sha256": "dade78af296880a7454c5986db0ebf7aa804dc52f7e6d0e9fcddda8f2a07b4c2"
+    },
+    "DPM/synthetic/waveforms/family0068_1Mohm.csv": {
+      "bytes": 277281,
+      "sha256": "56b3cc976ad8970f0591e302a32b008076ecd95d31c245dfbeaa21af0cfe784e"
+    },
+    "DPM/synthetic/waveforms/family0068_81p3ohm.csv": {
+      "bytes": 301439,
+      "sha256": "cd2db57f7324c29b966f4bd788dc9b2c3154e1f7729da25ddc6e1f9182b09477"
+    },
+    "DPM/synthetic/waveforms/family0069_1Mohm.csv": {
+      "bytes": 282120,
+      "sha256": "18d1c245afd8e2698a8fdbb9dc1e59587e21102df42343c33dd249d28e8abd7c"
+    },
+    "DPM/synthetic/waveforms/family0069_81p3ohm.csv": {
+      "bytes": 306174,
+      "sha256": "037965144a2c928cce23df42250d8f25d789ecb083dbdf2c505841e0a031ed8a"
+    },
+    "DPM/synthetic/waveforms/family0070_1Mohm.csv": {
+      "bytes": 276662,
+      "sha256": "016a12622b93bd1cdc59ad7a1eebcb46930a4edcc4ea758443e5ff325ce0c36e"
+    },
+    "DPM/synthetic/waveforms/family0070_81p3ohm.csv": {
+      "bytes": 300828,
+      "sha256": "fc49ad65d6092f74d6634d4619c9d03bd3eba117ed9d5d27f0ce54041fe52ee6"
+    },
+    "DPM/synthetic/waveforms/family0071_1Mohm.csv": {
+      "bytes": 284069,
+      "sha256": "767e94aae02bd39d0fd09fb96a01cc7df966001260662b379a7cde90d1b3f51a"
+    },
+    "DPM/synthetic/waveforms/family0071_81p3ohm.csv": {
+      "bytes": 308065,
+      "sha256": "8b759358e0c11815d07747155d36fd7c78a1ca9da887867ad3fb96f290740d14"
+    },
+    "DPM/synthetic/waveforms/family0072_1Mohm.csv": {
+      "bytes": 283984,
+      "sha256": "c9d16f326d560a6482034fd954e34c6be868a40de370772f1f002d52b9bc4dce"
+    },
+    "DPM/synthetic/waveforms/family0072_81p3ohm.csv": {
+      "bytes": 308021,
+      "sha256": "b9779f786eb63a247bfa06090a8aeeeec67318f90e0f6b127bf36d7d513f78fc"
+    },
+    "DPM/synthetic/waveforms/family0073_1Mohm.csv": {
+      "bytes": 277364,
+      "sha256": "e1590adb15c73d4c812ff393ea474410225bb057cea8ab278f81ca9736cf2a0f"
+    },
+    "DPM/synthetic/waveforms/family0073_81p3ohm.csv": {
+      "bytes": 301468,
+      "sha256": "66d095e0e84bee1f4029af3d34df27da0ce4cb0d5ee814b1c7edac034d9ca2a4"
+    },
+    "DPM/synthetic/waveforms/family0074_1Mohm.csv": {
+      "bytes": 283562,
+      "sha256": "1c4bee467b551c4dcc93f966affbc08c95e26be93bda3d24f7aa2811e71b5032"
+    },
+    "DPM/synthetic/waveforms/family0074_81p3ohm.csv": {
+      "bytes": 307597,
+      "sha256": "42269b55c368e048944ef1625b8ae7bc75aab47caf1890e4bf300b83ff1fbffc"
+    },
+    "DPM/synthetic/waveforms/family0075_1Mohm.csv": {
+      "bytes": 276882,
+      "sha256": "6880a4fe4d9882bfe933db474e0264e80f65fdb32fe3d82979a5853353e8e506"
+    },
+    "DPM/synthetic/waveforms/family0075_81p3ohm.csv": {
+      "bytes": 300958,
+      "sha256": "9d1ddebd8bb56a42698be048670132c817ff687b4c7fcd448198f48746e7908f"
+    },
+    "DPM/synthetic/waveforms/family0076_1Mohm.csv": {
+      "bytes": 283552,
+      "sha256": "90aa0aeb3198a0b55b486232a38690d9b3d4178b08fd4f95656402d5bb24c9cb"
+    },
+    "DPM/synthetic/waveforms/family0076_81p3ohm.csv": {
+      "bytes": 307572,
+      "sha256": "a3e01a33f03b824e3dd80e663bda6183565598b1b587711c8df682e6720b1efa"
+    },
+    "DPM/synthetic/waveforms/family0077_1Mohm.csv": {
+      "bytes": 277367,
+      "sha256": "4db5ab9b689dea4b692de7fb5bd1713110523b278e752a0b2d7cbc4e87ab17a5"
+    },
+    "DPM/synthetic/waveforms/family0077_81p3ohm.csv": {
+      "bytes": 301424,
+      "sha256": "c581509ae96c1354c7079bd8c5f49882788f696e2a3d8f5f133462cac245b654"
+    },
+    "DPM/synthetic/waveforms/family0078_1Mohm.csv": {
+      "bytes": 286192,
+      "sha256": "9b17bd325c1aaac4d173a7957f0458eb9ffef0c4891d3d85e64d0c20f39b9360"
+    },
+    "DPM/synthetic/waveforms/family0078_81p3ohm.csv": {
+      "bytes": 310290,
+      "sha256": "6d64d0d43cd9c00f325f90cb26f25034cca335125d5e1345486173a4948eaa49"
+    },
+    "DPM/synthetic/waveforms/family0079_1Mohm.csv": {
+      "bytes": 286247,
+      "sha256": "c0a50f3db8c518046dddf2edd9418bcda7f3c8741b63a33dd511403f8a4bea72"
+    },
+    "DPM/synthetic/waveforms/family0079_81p3ohm.csv": {
+      "bytes": 310306,
+      "sha256": "3f22b8cb905582bb78297f1f68a10424268a7c73ff3545cc31d283fd9489c8fd"
+    },
+    "DPM/synthetic/waveforms/family0080_1Mohm.csv": {
+      "bytes": 286366,
+      "sha256": "f8afb96ebc59d2f94dcd69ce632d5df1a6b924a777c6b59a1d235f6d1566cc70"
+    },
+    "DPM/synthetic/waveforms/family0080_81p3ohm.csv": {
+      "bytes": 310401,
+      "sha256": "0381290dd22a482cccabb4c95665e6a74dbce6b5cfbc36a20fe895a55441eb16"
+    },
+    "DPM/synthetic/waveforms/family0081_1Mohm.csv": {
+      "bytes": 276761,
+      "sha256": "bd526695e443ac13da30bc623cc9bff744c032e9e129e3e302e779b0d8e48a24"
+    },
+    "DPM/synthetic/waveforms/family0081_81p3ohm.csv": {
+      "bytes": 300912,
+      "sha256": "a61d3c002b3f0b5c500425e72adf186befde5073b3bdf71a2d78bcebb1beeff1"
+    },
+    "DPM/synthetic/waveforms/family0082_1Mohm.csv": {
+      "bytes": 284129,
+      "sha256": "1a023cc5cfcb5af4cfc906db625228c97b9d837f34feb13aa35c0a41e56f8aaf"
+    },
+    "DPM/synthetic/waveforms/family0082_81p3ohm.csv": {
+      "bytes": 308193,
+      "sha256": "0b7a52141b11dbf13b78d2807fb8ef05de86d03463c223daf2f3ee67aeba476e"
+    },
+    "DPM/synthetic/waveforms/family0083_1Mohm.csv": {
+      "bytes": 283939,
+      "sha256": "5e362f4c38455f891d19a6418eece4c3ec5a2996a1416c200872e30e67719fda"
+    },
+    "DPM/synthetic/waveforms/family0083_81p3ohm.csv": {
+      "bytes": 307965,
+      "sha256": "4518bbcf197a4577ef7f8ac56fe45e4c11fa6aced994f69cdcf6c814b8f58426"
+    },
+    "DPM/synthetic/waveforms/family0084_1Mohm.csv": {
+      "bytes": 284216,
+      "sha256": "0c71fc0d0b19c378df691048fd752d6785539a40e1b1d77edefe77a1debef625"
+    },
+    "DPM/synthetic/waveforms/family0084_81p3ohm.csv": {
+      "bytes": 308237,
+      "sha256": "8ad9dd2c30bbecd60a28a0fe6156896574f43a68c8978053a0ae49fa976c1d12"
+    },
+    "DPM/synthetic/waveforms/family0085_1Mohm.csv": {
+      "bytes": 276827,
+      "sha256": "7b1c255f8adb8db310a08eaf4b4092fbd26f8ccb8b378bcd36b5d61d5cd90843"
+    },
+    "DPM/synthetic/waveforms/family0085_81p3ohm.csv": {
+      "bytes": 300953,
+      "sha256": "8a59b564194e7a28b5c2dca5953a055239c4ddae305ba7c5cf2376c4dc71f86b"
+    },
+    "DPM/synthetic/waveforms/family0086_1Mohm.csv": {
+      "bytes": 277348,
+      "sha256": "ae5c49d818368cc3972fa02881daf393a1f7f5b0ce0ce4db9111e56f5d6cf422"
+    },
+    "DPM/synthetic/waveforms/family0086_81p3ohm.csv": {
+      "bytes": 301487,
+      "sha256": "3776502618033d1c72580e4d028c135dff3aa18f138095a93c890620ee33699a"
+    },
+    "DPM/synthetic/waveforms/family0087_1Mohm.csv": {
+      "bytes": 277380,
+      "sha256": "f08ee10f609a960722a9d026052dfba76e8f25d31ad5afd165433e290de4f1fb"
+    },
+    "DPM/synthetic/waveforms/family0087_81p3ohm.csv": {
+      "bytes": 301533,
+      "sha256": "1e8b3ff061f9b282906efdd21f3424b71ccaa0f280e9f7eecf83cdb140d231ce"
+    },
+    "DPM/synthetic/waveforms/family0088_1Mohm.csv": {
+      "bytes": 277303,
+      "sha256": "03edc6978c1209940ab8d647e792adcdd58e55cd5552bb74a494d2262d2313bd"
+    },
+    "DPM/synthetic/waveforms/family0088_81p3ohm.csv": {
+      "bytes": 301408,
+      "sha256": "81582a7d7e508fa40a13cf1710b0dcb2d89a2620073fbb635a6a46967fc389fb"
+    },
+    "DPM/synthetic/waveforms/family0089_1Mohm.csv": {
+      "bytes": 276836,
+      "sha256": "770bece372b6d32e30258a846efa52e9102fdda229e3f760da935619ab2b0f96"
+    },
+    "DPM/synthetic/waveforms/family0089_81p3ohm.csv": {
+      "bytes": 300958,
+      "sha256": "bbbe11b3a2fa10fbee9e1a0c4d1bc1643c22498de130f28ff5576220f6f9f411"
+    },
+    "DPM/synthetic/waveforms/family0090_1Mohm.csv": {
+      "bytes": 276685,
+      "sha256": "6f17f8879b73f752d5f3b6d6dc595639d95d713ed71145cd4ac9a86aae60a81e"
+    },
+    "DPM/synthetic/waveforms/family0090_81p3ohm.csv": {
+      "bytes": 300805,
+      "sha256": "7f4581033da816158f7f12bd3e71bbcf9feed5421e41ff91ff9d45f4cf400c37"
+    },
+    "DPM/synthetic/waveforms/family0091_1Mohm.csv": {
+      "bytes": 276727,
+      "sha256": "ee6c1a41ed3a5e940dfaceca151f574884e395430e05be3f60d4c2b565615fdf"
+    },
+    "DPM/synthetic/waveforms/family0091_81p3ohm.csv": {
+      "bytes": 300824,
+      "sha256": "cd5d33d39bdb71902876638ea86d7b56109335584b42ede3241e3c62a7079b87"
+    },
+    "DPM/synthetic/waveforms/family0092_1Mohm.csv": {
+      "bytes": 276761,
+      "sha256": "2b908ca411c5a6aeefca7569b81fdef4f2a9ed21681c2e2934524dd70827f655"
+    },
+    "DPM/synthetic/waveforms/family0092_81p3ohm.csv": {
+      "bytes": 300855,
+      "sha256": "8840babbf605e49116caafec240f19710d8776c8895e7f736d78e9a7d417dcc5"
+    },
+    "DPM/synthetic/waveforms/family0093_1Mohm.csv": {
+      "bytes": 283938,
+      "sha256": "889175d0c88d1df9986a1be7aafa40def3dca6f4e97168930aa201be7237aada"
+    },
+    "DPM/synthetic/waveforms/family0093_81p3ohm.csv": {
+      "bytes": 307950,
+      "sha256": "3d4beee5f731907d45c97c092eb201a1d64914bd4aafd56a79262c3af7efe38c"
+    },
+    "DPM/synthetic/waveforms/family0094_1Mohm.csv": {
+      "bytes": 281729,
+      "sha256": "f8de8b58e5036c9701407d4867ad0565752727401b5a73c5c9f185fbde198c05"
+    },
+    "DPM/synthetic/waveforms/family0094_81p3ohm.csv": {
+      "bytes": 305814,
+      "sha256": "6f304e042247a8dd61698f8356eef5241c79e38e89142a851bd673847946a884"
+    },
+    "DPM/synthetic/waveforms/family0095_1Mohm.csv": {
+      "bytes": 283608,
+      "sha256": "b97b4cb59c25b6e96ab505d4fcc0575be88de61bef4df2a7147380e7c1a6bd8c"
+    },
+    "DPM/synthetic/waveforms/family0095_81p3ohm.csv": {
+      "bytes": 307649,
+      "sha256": "fcc07e80a5ac4b0694f929c8bd7bc4e7988e2e97216043b8ad72aacc24b18738"
+    },
+    "DPM/synthetic/waveforms/family0096_1Mohm.csv": {
+      "bytes": 276899,
+      "sha256": "e0391c76514a8bb03e2e273b88a7fe939cb3b0b00a0da52e5c41a2e9e56af36f"
+    },
+    "DPM/synthetic/waveforms/family0096_81p3ohm.csv": {
+      "bytes": 301001,
+      "sha256": "bc8eab0357f2704703d25eaa037cd107f21a75ee4db3907665fd5cb2274e2d5e"
+    },
+    "DPM/synthetic/waveforms/family0097_1Mohm.csv": {
+      "bytes": 277489,
+      "sha256": "06debcb9fc48bee3c6e869f326b68945874b87b3c1d2da5634bc72a14642b64e"
+    },
+    "DPM/synthetic/waveforms/family0097_81p3ohm.csv": {
+      "bytes": 301596,
+      "sha256": "f67358ad5ac3621c4f10a0eb702fc3d506677b5fd789b419bd27d356edc6be17"
+    },
+    "DPM/synthetic/waveforms/family0098_1Mohm.csv": {
+      "bytes": 277327,
+      "sha256": "cc1324f289e94a96c733157f9ded83fca65b24509c1ec5b5df5c0e33dae9624f"
+    },
+    "DPM/synthetic/waveforms/family0098_81p3ohm.csv": {
+      "bytes": 301448,
+      "sha256": "625240fa886f9d165c17d432bec29461b41de86f300ffdb9ec6fa728c0172b06"
+    },
+    "DPM/synthetic/waveforms/family0099_1Mohm.csv": {
+      "bytes": 277330,
+      "sha256": "61846399b38175cbf9e97e6aca99ddebba9a61973aeebdd8c0fd3e09f69d6b59"
+    },
+    "DPM/synthetic/waveforms/family0099_81p3ohm.csv": {
+      "bytes": 301424,
+      "sha256": "b06e793ca1d9cfb57b080836b180c4ed8557a24140f015877e2742e5dce59053"
+    },
+    "DPM/synthetic/waveforms/family0100_1Mohm.csv": {
+      "bytes": 282155,
+      "sha256": "fa7490e0c9a68b5936b5d0c0883b4eb9d70a77c15d9ac93f6d0fca2da823a2cc"
+    },
+    "DPM/synthetic/waveforms/family0100_81p3ohm.csv": {
+      "bytes": 306195,
+      "sha256": "0212abfb1da390dbf029a5056af508aebdb8a9bc7b5a23ff11b1a80116688146"
+    },
+    "PINN/3Diodes.lib": {
+      "bytes": 1973,
+      "sha256": "ff65c8f41a55cf91d96b9cd9db6643f0c0b05ff2321d2679d0cb5cf232aa7a69"
+    },
+    "PINN/README.md": {
+      "bytes": 11153,
+      "sha256": "09579775b7e5167bf97264acee388a10ce294a2d9d00378a21b50dfad61d3aa9"
+    },
+    "PINN/__init__.py": {
+      "bytes": 45,
+      "sha256": "880dfd1a5dc3201903c153c7d1261b204fe06ada5b6cb7c74da999c40eb60d45"
+    },
+    "PINN/circuit.py": {
+      "bytes": 40612,
+      "sha256": "352512bc723d28f03a9a705f89ac6968ba6cfb560fe19e1be5a2f2181af019e1"
+    },
+    "PINN/conditions.csv": {
+      "bytes": 2842,
+      "sha256": "01e288750f1e9797cf3354e23480782a6387601aa8dbb6fdf14666c057a02bb8"
+    },
+    "PINN/data/data_27271.csv": {
+      "bytes": 619212,
+      "sha256": "8cdd466d4ae07d8afbda3a2880fa0ded5ce3823d47dea65561a32cb23b633700"
+    },
+    "PINN/data/data_27272.csv": {
+      "bytes": 613671,
+      "sha256": "6386eac4b0fbe843a3f0b084f08bc0c2ebd44470fe4239ad68c9f4a2c17a2849"
+    },
+    "PINN/data/data_27273.csv": {
+      "bytes": 373872,
+      "sha256": "82c5e3856904416c4795eb56913affcce62a988ace654cdce6be1514736a1042"
+    },
+    "PINN/data/data_27274.csv": {
+      "bytes": 371199,
+      "sha256": "a6c4eea58a8c2651d8ba7ff4fe8ceec3ec7addb8da6546c46099c69d98f8f3ca"
+    },
+    "PINN/data/data_27275.csv": {
+      "bytes": 6216479,
+      "sha256": "a7e0d480ba1c9528bc92a13d79595c8ae60c6055acddaecf3f9e2b7c55547e6d"
+    },
+    "PINN/data/data_27276.csv": {
+      "bytes": 375073,
+      "sha256": "7a95f27b189dcec80421ad77b75d889e069808104972973739a19c9d06ee7df1"
+    },
+    "PINN/data/data_27277.csv": {
+      "bytes": 159776642,
+      "sha256": "cdd701ad75b91e26448c50c07f603cbed323abf87ad3930a730b193bddb3f2b1"
+    },
+    "PINN/data/data_27278.csv": {
+      "bytes": 3386205,
+      "sha256": "9462b0e791225accc98935b2f52c96fd5540710c20fca75d200e6a999f8007ff"
+    },
+    "PINN/data/data_27279.csv": {
+      "bytes": 15681045,
+      "sha256": "3867224d0c1b9b09b26bc2e92ba1f49ef7c1a2d1e1f24c202070c955b06c84e3"
+    },
+    "PINN/data/data_27280.csv": {
+      "bytes": 15792240,
+      "sha256": "4418d2d41d6cd640d66ffdb3b0d3498243fefdc4e34163a3299dcd283d6f01fe"
+    },
+    "PINN/data/data_27281.csv": {
+      "bytes": 16201461,
+      "sha256": "01a58c48366d67f510eb7ec4546a7d93ac57c66a428779f5b7d59912f907e9f2"
+    },
+    "PINN/data/data_27282.csv": {
+      "bytes": 31624846,
+      "sha256": "b51e5cc967db83fefe366c3bc4dc56e2815c2cf34ebecda5497f85f615d0923e"
+    },
+    "PINN/data/data_27283.csv": {
+      "bytes": 30785331,
+      "sha256": "fd0873e38f26c2ccd75924224fe9b3fc44c07cb3aaae922f12ab8f3f5638c5c8"
+    },
+    "PINN/data/data_27284.csv": {
+      "bytes": 1678681,
+      "sha256": "bdff5d56e51c92c40a07027467387ef7686f15584ed0b97ca6caff06b90193af"
+    },
+    "PINN/data/data_27285.csv": {
+      "bytes": 31910480,
+      "sha256": "708f47754968a85dc9482c1695ee301660ae34fdb5b86382da9f3c4276fcb045"
+    },
+    "PINN/data/data_27286.csv": {
+      "bytes": 15188914,
+      "sha256": "ee0319d922165bc83f6e09541f43617f8e7c3e2cba3852f7e215aa85160e21db"
+    },
+    "PINN/data/data_27287.csv": {
+      "bytes": 39621991,
+      "sha256": "4ea9cfe36334011129239a9b9b0a2a929df7dbfcebab50b21b9b70ea5cb7133b"
+    },
+    "PINN/data/data_27288.csv": {
+      "bytes": 1671034,
+      "sha256": "34df017a51e4059b52aed9604fa6402cb658ab0f5d07922abc8e45b6220d61ea"
+    },
+    "PINN/data/data_27289.csv": {
+      "bytes": 4165742,
+      "sha256": "dd61c1e1e4d8bd085f5784805ab3d5ff73525e38992970b6824ccd82fac227bc"
+    },
+    "PINN/data/data_27306.csv": {
+      "bytes": 16351116,
+      "sha256": "83db313e4beac11a77e8f13ec4f2cbc4d32332d1a71c20356667e5c7be42ee92"
+    },
+    "PINN/data/data_27307.csv": {
+      "bytes": 15754754,
+      "sha256": "b667ea1c8b73320360f8f40d544b4f35ddeb3e63388e28fad81569c8f97e575d"
+    },
+    "PINN/data.py": {
+      "bytes": 15883,
+      "sha256": "b9c0730590b8e1b45171e0b7d36092a44b8e0424400720baaa56e98af0946a6c"
+    },
+    "PINN/examples/model.json": {
+      "bytes": 753,
+      "sha256": "3d156a0019198e34ee56f5b3a849272b99a3725c3d92538bdf3e654e884e6d56"
+    },
+    "PINN/examples/model.pt": {
+      "bytes": 693752,
+      "sha256": "49ea569dbd7093119c0f618a46f63c90704ddba7ba4812c1597b206dbae3a6c4"
+    },
+    "PINN/examples/shot27271.png": {
+      "bytes": 60991,
+      "sha256": "a512fdb51b63905fb216f9ab7e66008b5db10200a7a7ec685967049d7097096f"
+    },
+    "PINN/examples/shot27272.png": {
+      "bytes": 51150,
+      "sha256": "a6d154f084f9d3be5e45297c365e3b5ae83581910a95fd477aa0372ff2cbc8ee"
+    },
+    "PINN/examples/shot27273.png": {
+      "bytes": 69785,
+      "sha256": "fe1a97c13fcc0392791d7c9721adf78fef865017c8811c730fec226dc3acd5b0"
+    },
+    "PINN/examples/shot27274.png": {
+      "bytes": 69611,
+      "sha256": "7e4883fb9db2ea4b1ddc349236888383bbc77cf865f1a6763f5825b75c856a2e"
+    },
+    "PINN/examples/shot27275.png": {
+      "bytes": 68414,
+      "sha256": "3b72a8d3aa2564b661d8063ac34db21198bcdab4440b085d5f9e8c9bcaaf6af3"
+    },
+    "PINN/examples/shot27276.png": {
+      "bytes": 67538,
+      "sha256": "db1b07e16a37e2062d68510e2b370d7b2bfb5d3cd46045590a78a033ca20c4ea"
+    },
+    "PINN/examples/shot27277.png": {
+      "bytes": 55318,
+      "sha256": "03756de89a4a7ce218765b7950be0a0f138cd08096a81fda7bb0a0d4d633b4fd"
+    },
+    "PINN/examples/shot27278.png": {
+      "bytes": 55907,
+      "sha256": "a2f1784d01741e3518a6fd4662ab5b8d67d6ca46a0d973532082c7627322d2aa"
+    },
+    "PINN/examples/shot27279.png": {
+      "bytes": 56772,
+      "sha256": "1aadae13bee703c3b60782b7880b88cd90e4365f3412a8903a6cd117205a4c6e"
+    },
+    "PINN/examples/shot27280.png": {
+      "bytes": 68532,
+      "sha256": "3b5e41ee16bd423f650acf9107ce8e1b25de2b0fbf23db3c60b203af4603f4e2"
+    },
+    "PINN/examples/shot27281.png": {
+      "bytes": 68069,
+      "sha256": "22653c0f3dbdac4732829dacff4c313968d6b9ca677543e1b73deb6cd59a1f5f"
+    },
+    "PINN/examples/shot27282.png": {
+      "bytes": 66550,
+      "sha256": "7f76b18c17242bdb8db0c091a110bf0edc9bbf4fae3b8d5e035bee39bf7664df"
+    },
+    "PINN/examples/shot27283.png": {
+      "bytes": 65849,
+      "sha256": "50c8711af7b9b9c2da322e3b30be30f8087ee5b5ac61c6f5667d00f554f0a97e"
+    },
+    "PINN/examples/shot27284.png": {
+      "bytes": 75637,
+      "sha256": "fa5e360f17536c2f908256d5499f3e6cf8ea7ef57d13746f18f372f2809fb801"
+    },
+    "PINN/examples/shot27285.png": {
+      "bytes": 72322,
+      "sha256": "49aa613ebb830064b6c4a3b7564ca9ee151426110679e59313e7d34fb9f29cc8"
+    },
+    "PINN/examples/shot27286.png": {
+      "bytes": 54334,
+      "sha256": "c551aa7d0a8a2528e14f9b75ef83b30959b4c3cb5367644054a962a7e8704d1e"
+    },
+    "PINN/examples/shot27287.png": {
+      "bytes": 61661,
+      "sha256": "8318fbb98993d975e864a4d11e03f25f8ae23bc186a3e416c9014bce34ee7322"
+    },
+    "PINN/examples/shot27288.png": {
+      "bytes": 69663,
+      "sha256": "d1983b411481f15395a41a6cb9ea46b8bd0c3668c2fb7c6d8b62771686e152c1"
+    },
+    "PINN/examples/shot27289.png": {
+      "bytes": 71356,
+      "sha256": "8facee0cfa07eeaf296b68ff0223a63d7fe228a16e9af78a05423ef0104c9190"
+    },
+    "PINN/examples/shot27306.png": {
+      "bytes": 58216,
+      "sha256": "d6cdc490ca0642ab86d04868bac11b09b1a09502a4cd514ada0300984d5b5171"
+    },
+    "PINN/examples/shot27307.png": {
+      "bytes": 49222,
+      "sha256": "e2845a0bf4c955f8b6a55c36cb355bfb3aa5f4e0fd0ac987337ffcb3b9235261"
+    },
+    "PINN/model.py": {
+      "bytes": 30624,
+      "sha256": "6d789b5906114d7f4e15aa8d4c7f9d26518856e0bb843a902e4ee67cca179c55"
+    },
+    "PINN/requirements.txt": {
+      "bytes": 74,
+      "sha256": "81589e4955db90e7c09e024182df12ef3b08ef33123f0faa99fc03f5dcabce5b"
+    },
+    "PINN/run.py": {
+      "bytes": 8472,
+      "sha256": "c7d570aeecb6138fac2aba35622c8d35b26f861787d581421f7e3a722afec0db"
+    },
+    "PINN/train.py": {
+      "bytes": 32970,
+      "sha256": "8fc15b37ccf70179d46d01a8f29cc36f24933300cb22c633e4a79f1f21352888"
+    },
+    "README.md": {
+      "bytes": 10680,
+      "sha256": "5848bd261eae0a92435037e2d5349412d3f69d109c98f02e83bfd7433186c9d1"
+    },
+    "experimental_setup/experiments.csv": {
+      "bytes": 2842,
+      "sha256": "01e288750f1e9797cf3354e23480782a6387601aa8dbb6fdf14666c057a02bb8"
+    },
+    "handoff/__init__.py": {
+      "bytes": 62,
+      "sha256": "a5fd9fee7966922782b1638120527a0ba153e8917054c40eaaa14d4f66eef09c"
+    },
+    "handoff/integration.py": {
+      "bytes": 11998,
+      "sha256": "32c42de6b47ec33eb68d46aa1bdfb474268f0f6ec438fbeab9e7922d7568add7"
+    },
+    "requirements.txt": {
+      "bytes": 74,
+      "sha256": "81589e4955db90e7c09e024182df12ef3b08ef33123f0faa99fc03f5dcabce5b"
+    }
+  }
+}

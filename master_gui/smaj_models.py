@@ -1932,8 +1932,8 @@ class KanBackend:
 #
 # PINN and DPM models from the team's native package, for the combined SMAJ GUI.
 #
-# The package (pinn_dpm/, the November 14 native master-GUI handoff; see its
-# README.md and INTEGRATION.md) owns the calculations and runs in its own Python
+# The package (../PINN_DPM/, or legacy pinn_dpm/; see its README.md) owns the
+# calculations and runs in its own Python
 # environment. Each job is a background subprocess of
 # ``python -m handoff.integration --request <file> --output <name>``; the GUI
 # watches results/<name>/status.json and reads result.json and the frozen native
@@ -1943,7 +1943,7 @@ class KanBackend:
 #   (trigger time, polarity, exposure, bias sign). Tests are the GUI's checked
 #   tests that the package also lists. The package only reads files inside its
 #   own folder, so before a job each selected scope file is copied byte-for-byte
-#   into pinn_dpm/data/ under the package's name (data_<test>.csv).
+#   into the package's data/ under its name (data_<test>.csv).
 # - PINN: the package's current measured_loocv protocol (8x8 network, 1000
 #   updates, training-only refined initialization). One job trains every
 #   held-out fold of the checked tests at once; each fold trains on all other
@@ -1958,7 +1958,7 @@ class KanBackend:
 #   first-event scores are kept alongside (package_metrics).
 # - Cost is the package's common-grid inference receipt: covered arithmetic
 #   (PyTorch + native circuit + solver estimate), excluding training.
-# - Completed jobs stay in pinn_dpm/results/ and are indexed in pinn_dpm/gui_jobs/
+# - Completed jobs stay in the package's results/ and are indexed in gui_jobs/
 #   by a key over the test conditions, scope file contents, settings and package
 #   version. Reopening the GUI reuses them. A PINN study is keyed by its whole set
 #   of tests, so changing the checked tests retrains that study; DPM results are
@@ -1980,10 +1980,15 @@ import pandas as pd
 
 PINN_ROOT = Path(__file__).resolve().parent
 PINN_METADATA = PINN_ROOT / 'siamese_ridge_metadata.csv'
-PACKAGE = PINN_ROOT / 'pinn_dpm'
-# The package pins the same library versions as the earlier package's environment,
-# so that environment is used when pinn_dpm has none of its own.
-PYTHONS = (PACKAGE / '.venv' / 'Scripts' / 'python.exe', PINN_ROOT / 'pinn_pdm' / '.venv' / 'Scripts' / 'python.exe')
+# Prefer the shared-repository layout; retain the earlier standalone layout.
+PACKAGE_CANDIDATES = (PINN_ROOT.parent / 'PINN_DPM', PINN_ROOT / 'pinn_dpm')
+PACKAGE = next((path for path in PACKAGE_CANDIDATES
+                if (path / 'PACKAGE_MANIFEST.json').is_file()), PACKAGE_CANDIDATES[0])
+# The legacy environment pins compatible dependencies and remains a fallback.
+PYTHONS = (PACKAGE / '.venv' / 'Scripts' / 'python.exe',
+           PACKAGE / '.venv' / 'bin' / 'python',
+           PINN_ROOT / 'pinn_pdm' / '.venv' / 'Scripts' / 'python.exe',
+           PINN_ROOT / 'pinn_pdm' / '.venv' / 'bin' / 'python')
 PINN_CACHE_VERSION = 2
 WORKERS = max(1, min(8, os.cpu_count() or 1))  # Folds/tests run in parallel; results don't depend on it.
 PINN_REQUEST = dict(operation='measured_loocv', data_dir='data', epochs=1000, hidden=8, depth=8,
@@ -2127,8 +2132,9 @@ class PackageBackend:
         for python in self.pythons:
             if python.is_file():
                 return python
-        raise FileNotFoundError('The PINN/DPM environment is missing. Create it with '
-                                'python -m venv pinn_dpm\\.venv and install pinn_dpm\\requirements.txt into it.')
+        raise FileNotFoundError(f'The PINN/DPM environment is missing. Create a Python 3.12 '
+                                f'environment at {self.package / ".venv"} and install '
+                                f'{self.package / "requirements.txt"} into it.')
 
     def _stage(self, rows, experiments, shots):
         """Copy each test's scope file into the package's data folder (it reads only its own files)."""

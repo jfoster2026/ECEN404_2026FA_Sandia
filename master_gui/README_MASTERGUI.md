@@ -2,15 +2,17 @@
 
 The master GUI is a desktop app that predicts the voltage waveform of an SMAJ400A diode during a
 radiation pulse and compares the prediction with the measured waveform. It
-includes five models (Siamese, KAN, PINN, DPM and Tabular) and scores them all
-the same way: each test is held out, predicted from the other tests, then
-compared with its measurement.
+includes five models (Siamese, KAN, PINN, DPM and Tabular) and scores them with
+the same comparison windows. The data-driven models predict each held-out test
+using the other tests; the DPM calculates its waveform from fixed physics without
+training. Predictions are then compared with measurements.
 
 **The master GUI runs from `smaj_gui.py`.** Start it with `python smaj_gui.py`
 (full steps below).
 
-All of its files are in this `master_gui/` folder, so run `cd master_gui` first
-and follow the steps below from inside it.
+The GUI files are in this `master_gui/` folder. The PINN/DPM package and original
+waveforms are included beside it in `PINN_DPM/`. Run `cd master_gui` first and
+follow the steps below from inside it.
 
 ## Files
 
@@ -33,26 +35,48 @@ py -3.12 -m venv .venv
 On macOS or Linux, use `python3.12 -m venv .venv` and `.venv/bin/python`
 instead. The GUI was developed and tested on Windows.
 
-## 2. Add the waveform data
+## 2. Use the included waveform data and model package
 
-The measured waveforms are **not in this repository**: they total about 400 MB,
-and one file is larger than GitHub's 100 MB limit. Get them from the team share
-and put them in a `data` folder next to `smaj_gui.py`:
+The 21 original Sandia waveforms are included in `../PINN_DPM/PINN/data/`, and
+`siamese_ridge_metadata.csv` already points to them. They total about 408 MB;
+the largest file uses Git LFS. Install [Git LFS](https://git-lfs.com/) and run
+these commands from this checkout to fetch the original file contents:
 
-```
-smaj_gui.py
-smaj_models.py
-siamese_ridge_metadata.csv
-data/
-    27271_data.csv
-    27272_data.csv
-    ...
+```bash
+git lfs install
+git lfs pull
 ```
 
-The GUI expects these 21 files: `27271_data.csv` through `27289_data.csv`,
-plus `27306_data.csv` and `27307_data.csv`. Each is a scope export containing
-the `Diode` and `PCD3_B` channels. If a file is somewhere else, change its path
-in the `waveform_csv` column of `siamese_ridge_metadata.csv`.
+```text
+repository/
+    master_gui/
+        smaj_gui.py
+        smaj_models.py
+        siamese_ridge_metadata.csv
+    PINN_DPM/
+        PINN/data/data_27271.csv
+        PINN/data/...
+        DPM/
+        requirements.txt
+```
+
+The filenames are `data_27271.csv` through `data_27289.csv`, plus
+`data_27306.csv` and `data_27307.csv`. Each scope export contains the `Diode`
+and `PCD3_B` channels. If you use files elsewhere, change `waveform_csv` in
+`siamese_ridge_metadata.csv`; relative paths are resolved from this GUI folder.
+
+Create the separate PINN/DPM environment once, from `master_gui/`:
+
+```powershell
+py -3.12 -m venv ..\PINN_DPM\.venv
+..\PINN_DPM\.venv\Scripts\python.exe -m pip install -r ..\PINN_DPM\requirements.txt
+```
+
+On macOS or Linux, use `python3.12 -m venv ../PINN_DPM/.venv`, then
+`../PINN_DPM/.venv/bin/python -m pip install -r ../PINN_DPM/requirements.txt`.
+The GUI discovers this sibling package and either environment layout
+automatically. See the [PINN/DPM guide](../PINN_DPM/README.md) for standalone
+commands and model settings.
 
 ## 3. Run the GUI
 
@@ -79,26 +103,33 @@ The GUI starts from `smaj_gui.py`. From the same folder:
    prediction for one test on the same plot.
 6. **Choose tests…** lets you leave tests out of any model, or add new tests
    (drop the scope CSV into a `new_tests` folder and enter its conditions).
+   For PINN/DPM, also add the matching enabled shot and physical conditions to
+   `../PINN_DPM/experimental_setup/experiments.csv`.
 
 ## The five models
 
-| Model | How it predicts | Works with just these files? |
+| Model | How it predicts | Requirements and runtime |
 | --- | --- | --- |
 | **Siamese** | Kernel ridge regression that maps a test's conditions (dose rate, bias, load, PCD width) to its waveform. | Yes, a few seconds per test. |
 | **KAN** | A Kolmogorov-Arnold network that predicts the voltage at each time from the measured PCD3_B dose-rate signal, bias and load. | Yes. The first run trains one network per held-out test (a few minutes each) and saves them in `.smaj_gui/kan_networks/`; later runs reuse them. |
-| **PINN** | A physics-informed neural network driving a diode-circuit model. | No. Needs the team's `pinn_dpm/` package and its own Python environment. A full 21-test run takes about 9 hours. |
-| **DPM** | A deterministic physics model of the diode circuit; not fitted to any test. | No. Needs the `pinn_dpm/` package. |
+| **PINN** | A physics-informed neural network driving a diode-circuit model. | Uses the included `../PINN_DPM/` package and its own Python environment. A full 21-test run can take hours. |
+| **DPM** | A deterministic physics model of the diode circuit; not fitted to any test. | Uses the included `../PINN_DPM/` package and its environment; no training step. |
 | **Tabular** | Google's pretrained TabFM model, given sample points from the other tests as examples. | No. Needs the team's `tabfm_handoff/` package, its environment and the 6 GB model weights (non-commercial license). |
 
-Without its package, the PINN, DPM or Tabular model shows a message saying
-what is missing. The Siamese and KAN models still work. To set up those
-packages, place `pinn_dpm/` or `tabfm_handoff/` next to `smaj_gui.py` and follow
-the setup instructions that come with each package.
+The PINN and DPM use the sibling `../PINN_DPM/` package. An earlier standalone
+layout with `pinn_dpm/` beside `smaj_gui.py` is also supported. Tabular still
+needs its separate `tabfm_handoff/` package beside `smaj_gui.py`; follow that
+package's setup instructions. Missing optional packages do not prevent Siamese
+and KAN from running.
+
+For an uncached PINN request, **Model selected test** can first train every
+selected LOOCV fold before displaying the chosen test. Completed results are
+cached for later use.
 
 ## Troubleshooting
 
-- **"CSV not found"**: a waveform file is missing from `data/`, or its path in
-  `siamese_ridge_metadata.csv` is wrong.
+- **"CSV not found"**: check the `waveform_csv` path in
+  `siamese_ridge_metadata.csv` and run `git lfs pull` to fetch the bundled data.
 - **"No module named …"**: run the GUI with the environment's Python
   (`.\.venv\Scripts\python.exe`), not the system `python`.
 - **KAN is slow the first time**: it is training its networks. Copy a
